@@ -1,0 +1,21 @@
+name: Fire Control Room - Quotazioni e Notifiche
+
+on:
+  schedule:
+    # 3 controlli al giorno dal lunedi al venerdi (08:30, 13:30, 17:45 UTC)
+    - cron: '30 8,13 * * 1-5'
+    - cron: '45 17 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  update-and-notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install
+      - run: node updater.js
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
