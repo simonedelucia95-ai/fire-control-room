@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fire Control Room V4 Cloud — Privato &amp; NATO DCPS</title>
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dbe3ec;
+      --border-strong: #c4d0de;
+      --text: #0f172a;
+      --text-muted: #526074;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 48px;
+      line-height: 1.45;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      background: linear-gradient(180deg, #0f172a 0%, #131f36 100%);
+      color: #ffffff;
+      border-bottom: 1px solid #1e293b;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button,
+    .file-btn {
+      font-family: inherit;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .btn-emerald {
+      background: #059669;
+      color: #ffffff;
+    }
+
+    .btn-emerald:hover {
+      background: #10b981;
+    }
+
+    .btn-dark {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+
+    .btn-dark:hover {
+      background: #334155;
+    }
+
+    .btn-rose {
+      background: rgba(136, 19, 55, 0.8);
+      color: #fecdd3;
+      border: 1px solid #9f1239;
+    }
+
+    .btn-rose:hover {
+      background: #881337;
+    }
+
+    .btn-primary-dark {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .btn-primary-dark:hover {
+      background: #1e293b;
+    }
+
+    .btn-indigo {
+      background: #4f46e5;
+      color: #ffffff;
+    }
+
+    .btn-indigo:hover {
+      background: #6366f1;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      border-top: 1px solid #1e293b;
+      padding-top: 8px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: #94a3b8;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 14px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: #ffffff;
+      background: rgba(30, 41, 59, 0.75);
+    }
+
+    .tab-btn.active {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .tab-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .notif-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #e11d48;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.24);
+    }
+
+    .notif-badge.sev-yellow {
+      background: #eab308;
+      color: #0f172a;
+      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.28);
+    }
+
+    .notif-badge.sev-blue {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+
+    main {
+      padding-top: 22px;
+    }
+
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.045);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .col-7 {
+      grid-column: span 7;
+    }
+
+    .col-5 {
+      grid-column: span 5;
+    }
+
+    @media (max-width: 960px) {
+      .grid-3,
+      .grid-12,
+      .grid-4,
+      .grid-5 {
+        grid-template-columns: 1fr;
+      }
+      .col-7,
+      .col-5 {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .grid-4 > * {
+      min-width: 0;
+    }
+
+    .cart-toggle-btn {
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .cart-toggle-sub {
+      width: 100%;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    input[type="number"],
+    input[type="date"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .regime-switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 4px 10px;
+      user-select: none;
+    }
+
+    .regime-opt {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.15s;
+      white-space: nowrap;
+    }
+
+    .regime-opt.active-normal {
+      color: #0f172a;
+    }
+
+    .regime-opt.active-stag {
+      color: #065f46;
+    }
+
+    .regime-slider {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 24px;
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    .regime-slider input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .regime-track {
+      position: absolute;
+      inset: 0;
+      background: #0f172a;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .regime-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s;
+    }
+
+    .regime-slider input:checked + .regime-track {
+      background: #059669;
+    }
+
+    .regime-slider input:checked + .regime-track::after {
+      transform: translateX(22px);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .pill-dark {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .pill-indigo {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .pill-amber {
+      background: #fef9c3;
+      color: #854d0e;
+    }
+
+    .pill-emerald {
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .pill-rose {
+      background: #ffe4e6;
+      color: #9f1239;
+    }
+
+    .banner {
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .banner-emerald {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+      border: 1px solid #6ee7b7;
+      border-left: 5px solid #059669;
+      color: #064e3b;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.08);
+    }
+
+    .banner-amber {
+      background: linear-gradient(135deg, #fefce8 0%, #fef9c3 55%);
+      border: 1px solid #facc15;
+      border-left: 5px solid #eab308;
+      color: #713f12;
+      box-shadow: 0 4px 12px rgba(202, 138, 4, 0.12);
+    }
+
+    .banner-rose {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 60%);
+      border: 1px solid #fda4af;
+      border-left: 5px solid #e11d48;
+      color: #881337;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.14);
+    }
+
+    .banner-sky {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 65%);
+      border: 1px solid #93c5fd;
+      border-left: 5px solid #2563eb;
+      color: #1e3a8a;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.14);
+    }
+
+    .banner-violet {
+      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 65%);
+      border: 1px solid #c4b5fd;
+      border-left: 5px solid #7c3aed;
+      color: #4c1d95;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.12);
+    }
+
+    .subcard {
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .subcard-amber {
+      background: #fefce8;
+      border-color: #facc15;
+      border-left: 4px solid #eab308;
+      color: #713f12;
+    }
+
+    .subcard-rose {
+      background: #fff1f2;
+      border-color: #fda4af;
+      border-left: 4px solid #e11d48;
+      color: #881337;
+    }
+
+    .subcard-purple {
+      background: #f5f3ff;
+      border-color: #ddd6fe;
+      color: #5b21b6;
+    }
+
+    .subcard-sky {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      border-left: 4px solid #2563eb;
+      color: #1e3a8a;
+    }
+
+    .subcard-sky-active {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+      border-color: #93c5fd;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+    }
+
+    .bar-track {
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .bar-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(52, 211, 153, 0.55);
+      border-left: 2px solid #059669;
+      border-right: 2px solid #059669;
+    }
+
+    .bar-marker {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      width: 8px;
+      margin-left: -4px;
+      border-radius: 999px;
+      background: #0f172a;
+      box-shadow: 0 0 0 2px #ffffff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th {
+      text-align: left;
+      padding: 9px 10px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      color: #64748b;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .pac-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .pac-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .pac-btn {
+      padding: 10px 6px;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: #334155;
+    }
+
+    .pac-btn.done {
+      background: #059669;
+      color: #ffffff;
+      border-color: #059669;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid #334155;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
+</head>
+<body>
+  <div id="toast" class="hidden"></div>
+
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="brand">
+            <span class="brand-badge">F</span>
+            <h1>Fire Control Room V4 Cloud <span id="cloud-sync-pill" class="pill pill-amber" style="font-size:10px;vertical-align:middle;margin-left:6px;">Sync...</span></h1>
+          </div>
+          <p class="subtitle">
+            75% VALL (<span class="mono">IE000VAHT5T0</span>) • 15% EM35 (<span class="mono">LU1650488494</span>) • 10% Oro SGLN (<span class="mono">IE00B4ND3602</span>)
+          </p>
+        </div>
+        <div class="btn-row">
+          <button id="btn-export-json" class="btn-emerald" type="button">Copia JSON per il notificatore</button>
+          <label class="file-btn btn-dark" style="margin:0;">
+            Importa JSON
+            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <button id="btn-reset" class="btn-rose" type="button">Reset V1</button>
+        </div>
+      </div>
+
+      <nav class="tabs-bar" aria-label="Navigazione">
+        <button class="tab-btn active" data-tab="home" type="button">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          <span>1. Home &amp; Centro Alert</span>
+          <span id="nav-alert-badge" class="notif-badge hidden">0</span>
+        </button>
+        <button class="tab-btn" data-tab="ops" type="button">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+          <span>2. Operatività, Quote &amp; Tasse</span>
+        </button>
+        <button class="tab-btn" data-tab="dcps" type="button">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>3. Fondo NATO DCPS</span>
+        </button>
+        <button class="tab-btn" data-tab="projections" type="button">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          <span>4. Proiezioni 55 / 60 / 65</span>
+        </button>
+        <button class="tab-btn" data-tab="combined" type="button">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>5. 5 Grafici &amp; Regole Piano</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== PAGINA 1: HOME & CENTRO ALERT ==================== -->
+    <section id="tab-home" class="section-stack">
+      <div id="status-banner" class="banner banner-emerald"></div>
+
+      <div class="grid-3">
+        <div class="card section-stack" style="gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill pill-dark">Target 75% • Banda 70–80%</span>
+            <span class="mono muted" style="font-weight:700;">IE000VAHT5T0</span>
+          </div>
+          <div>
+            <h3>Vanguard FTSE Global All-Cap UCITS ETF</h3>
+            <div class="muted">Ticker: VALL</div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="in-vall-price">Prezzo Attuale (€)</label>
+              <input id="in-vall-price" type="number" step="0.0001" />
+            </div>
+            <div>
+              <label for="in-vall-peak">Massimo Ciclo (€)</label>
+              <input id="in-vall-peak" type="number" step="0.0001" />
+            </div>
+            <div>
+              <label for="in-vall-units">Quote Detenute</label>
+              <input id="in-vall-units" type="number" step="0.01" />
+            </div>
+            <div>
+              <label for="in-vall-pmc">PMC (€)</label>
+              <input id="in-vall-pmc" type="number" step="0.01" />
+            </div>
+          </div>
+          <div style="border-top:1px solid #f1f5f9;padding-top:10px;display:flex;justify-content:space-between;align-items:center;">
+            <span id="out-vall-meta" class="muted"></span>
+            <strong id="out-vall-val" class="tabular" style="font-size:15px;"></strong>
+          </div>
+        </div>
+
+        <div class="card section-stack" style="gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill pill-indigo">Target 15% • Banda 10–20%</span>
+            <span class="mono muted" style="font-weight:700;">LU1650488494</span>
+          </div>
+          <div>
+            <h3>Amundi Euro Government Bond 3-5Y UCITS ETF</h3>
+            <div class="muted">Ticker: EM35 (Tax 12,5%)</div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="in-em35-price">Prezzo Attuale (€)</label>
+              <input id="in-em35-price" type="number" step="0.0001" />
+            </div>
+            <div>
+              <label for="in-em35-pmc">PMC (€)</label>
+              <input id="in-em35-pmc" type="number" step="0.01" />
+            </div>
+            <div style="grid-column:span 2;">
+              <label for="in-em35-units">Quote Detenute</label>
+              <input id="in-em35-units" type="number" step="0.01" />
+            </div>
+          </div>
+          <div style="border-top:1px solid #f1f5f9;padding-top:10px;display:flex;justify-content:space-between;align-items:center;">
+            <span id="out-em35-meta" class="muted"></span>
+            <strong id="out-em35-val" class="tabular" style="font-size:15px;"></strong>
+          </div>
+        </div>
+
+        <div class="card section-stack" style="gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill pill-amber">Target 10% • Banda 7–13%</span>
+            <span class="mono muted" style="font-weight:700;">IE00B4ND3602</span>
+          </div>
+          <div>
+            <h3>iShares Physical Gold ETC</h3>
+            <div class="muted">Ticker: SGLN (Tax 26%)</div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="in-sgld-price">Prezzo Attuale (€)</label>
+              <input id="in-sgld-price" type="number" step="0.0001" />
+            </div>
+            <div>
+              <label for="in-sgld-pmc">PMC (€)</label>
+              <input id="in-sgld-pmc" type="number" step="0.01" />
+            </div>
+            <div style="grid-column:span 2;">
+              <label for="in-sgld-units">Quote Detenute</label>
+              <input id="in-sgld-units" type="number" step="0.01" />
+            </div>
+          </div>
+          <div style="border-top:1px solid #f1f5f9;padding-top:10px;display:flex;justify-content:space-between;align-items:center;">
+            <span id="out-sgld-meta" class="muted"></span>
+            <strong id="out-sgld-val" class="tabular" style="font-size:15px;"></strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-12">
+        <div class="card col-7 section-stack" style="gap:14px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <h2>Soglie Drawdown &amp; Finestra Reintegro VALL</h2>
+            <div class="regime-switch-wrap" title="Scegli il comparto primario per le cartucce drawdown: EM35 (Crisi Classica) o Oro SGLN (Stagflazione)">
+              <span id="lbl-regime-normal" class="regime-opt active-normal">EM35 • Crisi</span>
+              <label class="regime-slider" for="sl-regime">
+                <input id="sl-regime" type="checkbox" role="switch" aria-label="Tipo di crisi: EM35 o Oro SGLN" />
+                <span class="regime-track"></span>
+              </label>
+              <span id="lbl-regime-stag" class="regime-opt">Oro • Stagflazione</span>
+            </div>
+          </div>
+
+          <div id="thresholds-cards" class="grid-2"></div>
+          <div id="drawdown-bar-box" class="subcard"></div>
+
+          <div class="grid-4">
+            <button id="btn-c1" type="button"></button>
+            <button id="btn-c2" type="button"></button>
+            <button id="btn-c3" type="button"></button>
+            <div class="subcard cart-toggle-btn" style="background:#f1f5f9;border-color:#cbd5e1;">
+              <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#64748b;">4ª Riserva</div>
+              <div class="cart-toggle-sub">Sempre Intoccabile</div>
+              <span class="pill pill-dark" style="margin-top:2px;">RISERVA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card col-5 section-stack" style="gap:14px;">
+          <div style="background:#0f172a;color:#ffffff;padding:16px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#94a3b8;">Valore Complessivo Privato</div>
+              <div id="out-total-priv" class="tabular" style="font-size:24px;font-weight:800;color:#34d399;margin-top:2px;"></div>
+            </div>
+            <div style="text-align:right;font-size:12px;">
+              <div id="out-carts-rem" style="font-weight:700;"></div>
+              <div style="font-size:11px;color:#94a3b8;">Min. 1 in riserva</div>
+            </div>
+          </div>
+
+          <div id="bands-container" class="section-stack" style="gap:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGINA 2: OPERATIVITÀ, QUOTE & TASSE ==================== -->
+    <section id="tab-ops" class="section-stack hidden">
+      <div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+        <div>
+          <h2>Capitale Iniziale Totale di Riferimento (Modificabile)</h2>
+          <p class="muted" style="margin:4px 0 0;">Aggiorna automaticamente le 12 entrate e i pesi di riferimento iniziali.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+          <div style="width:150px;">
+            <label for="in-init-cap">Capitale Iniziale (€)</label>
+            <input id="in-init-cap" type="number" step="500" min="1000" />
+          </div>
+          <div id="out-init-targets" class="subcard" style="font-size:12px;"></div>
+        </div>
+      </div>
+
+      <div class="card section-stack" style="gap:12px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <h2 id="out-pac-title">Storico &amp; Avanzamento 12 Entrate</h2>
+            <p id="out-pac-sub" class="muted" style="margin:4px 0 0;"></p>
+          </div>
+          <span id="out-pac-badge" class="pill pill-emerald"></span>
+        </div>
+        <div id="pac-grid" class="pac-grid"></div>
+      </div>
+
+      <div class="card section-stack" style="gap:16px;">
+        <div>
+          <h2>Suggerimenti Operativi Esatti per Trade Republic (Cartucce &amp; Centro Post-Imposta 75% / 15% / 10%)</h2>
+          <p class="muted" style="margin:4px 0 0;">
+            Calcola le quote esatte tenendo conto di <strong>12,5%</strong> sulle plusvalenze di <strong>EM35 (LU1650488494)</strong> e <strong>26%</strong> su <strong>VALL</strong> e <strong>Oro SGLN</strong>.
+          </p>
+        </div>
+
+        <div id="cartridge-exec-box" class="subcard section-stack" style="gap:10px;"></div>
+        <div id="rebalance-exec-box" class="subcard section-stack" style="gap:10px;"></div>
+
+        <div style="border-top:1px solid #f1f5f9;padding-top:12px;">
+          <div style="font-size:12px;font-weight:800;margin-bottom:10px;">Simulatore Manuale Libero</div>
+          <div class="grid-5" style="align-items:end;">
+            <div>
+              <label for="tax-sel-asset">Strumento da Vendere</label>
+              <select id="tax-sel-asset">
+                <option value="vall">VALL (26%)</option>
+                <option value="em35">EM35 (12,5%)</option>
+                <option value="sgld">Oro SGLN (26%)</option>
+              </select>
+            </div>
+            <div>
+              <label for="tax-in-net">Netto Desiderato (€)</label>
+              <input id="tax-in-net" type="number" step="50" />
+            </div>
+            <div>
+              <label for="tax-in-price">Prezzo Vendita (€)</label>
+              <input id="tax-in-price" type="number" step="0.01" />
+            </div>
+            <div>
+              <label for="tax-in-pmc">PMC (€)</label>
+              <input id="tax-in-pmc" type="number" step="0.01" />
+            </div>
+            <div style="background:#0f172a;color:#ffffff;padding:10px 12px;border-radius:10px;font-size:12px;">
+              <div id="tax-out-label" style="font-size:10px;color:#94a3b8;">Quote / Imposta</div>
+              <div id="tax-out-val" class="tabular" style="font-weight:800;margin-top:2px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card section-stack" style="gap:14px;">
+        <h2>Registro Storico Operazioni</h2>
+        <form id="op-form" class="subcard grid-5" style="align-items:end;">
+          <div>
+            <label for="op-date">Data</label>
+            <input id="op-date" type="date" required />
+          </div>
+          <div>
+            <label for="op-type">Operazione</label>
+            <select id="op-type">
+              <option value="Cartuccia -20% (1ª)">Cartuccia -20% (1ª)</option>
+              <option value="Cartuccia -30% (2ª)">Cartuccia -30% (2ª)</option>
+              <option value="Cartuccia -40% (3ª Opz.)">Cartuccia -40% (3ª Opz.)</option>
+              <option value="Reintegro (-10%/-5%)">Reintegro (-10%/-5%)</option>
+              <option value="Ribilanciamento Bande">Ribilanciamento Bande</option>
+              <option value="Emergenza Personale">Emergenza Personale</option>
+            </select>
+          </div>
+          <div>
+            <label for="op-price">Prezzo VALL (€)</label>
+            <input id="op-price" type="number" step="0.0001" />
+          </div>
+          <div>
+            <label for="op-amount">Importo (€)</label>
+            <input id="op-amount" type="number" step="10" placeholder="0" />
+          </div>
+          <div>
+            <label for="op-tax">Tasse (€)</label>
+            <input id="op-tax" type="number" step="1" value="0" />
+          </div>
+          <div style="grid-column:span 4;">
+            <input id="op-notes" type="text" placeholder="Note sull'operazione..." />
+          </div>
+          <div>
+            <button type="submit" class="btn-emerald" style="width:100%;justify-content:center;padding:9px;">+ Aggiungi</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Operazione</th>
+                <th class="text-right">Prezzo VALL</th>
+                <th class="text-right">Importo</th>
+                <th class="text-right">Tasse</th>
+                <th>Note</th>
+                <th class="text-center">Azioni</th>
+              </tr>
+            </thead>
+            <tbody id="ops-tbody" class="tabular"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGINA 3: FONDO NATO DCPS ==================== -->
+    <section id="tab-dcps" class="section-stack hidden">
+      <div class="grid-12">
+        <div class="card col-7 section-stack" style="gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <h2>Fondo NATO DCPS — Quote, Comparti &amp; Contributi</h2>
+              <p class="muted" style="margin:4px 0 0;">Aggiorna le quote detenute o usa il pulsante rapido per il contributo mensile.</p>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;">Totale DCPS</div>
+              <div id="out-dcps-total" class="tabular" style="font-size:20px;font-weight:800;color:#4338ca;"></div>
+            </div>
+          </div>
+
+          <div class="subcard" style="background:#eef2ff;border-color:#c7d2fe;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:13px;color:#1e1b4b;">Comparto Crescita (<span class="mono">IE00BFPM9N11</span>)</strong>
+              <strong id="out-dcps-growth" class="tabular" style="font-size:13px;color:#312e81;"></strong>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="in-dcps-g-units">Quote (Units)</label>
+                <input id="in-dcps-g-units" type="number" step="0.01" />
+              </div>
+              <div>
+                <label for="in-dcps-g-nav">NAV Unitario (€)</label>
+                <input id="in-dcps-g-nav" type="number" step="0.01" />
+              </div>
+            </div>
+          </div>
+
+          <div class="subcard" style="background:#ecfdf5;border-color:#a7f3d0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:13px;color:#064e3b;">Comparto Obbligazionario (<span class="mono">IE00BFPM9W02</span>)</strong>
+              <strong id="out-dcps-bond" class="tabular" style="font-size:13px;color:#065f46;"></strong>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="in-dcps-b-units">Quote (Units)</label>
+                <input id="in-dcps-b-units" type="number" step="0.01" />
+              </div>
+              <div>
+                <label for="in-dcps-b-nav">NAV Unitario (€)</label>
+                <input id="in-dcps-b-nav" type="number" step="0.01" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div>
+              <label for="in-dcps-pers">Tuo Contributo (€/mese)</label>
+              <input id="in-dcps-pers" type="number" step="10" />
+            </div>
+            <div>
+              <label for="in-dcps-nato">Contributo NATO (€/mese)</label>
+              <input id="in-dcps-nato" type="number" step="10" />
+            </div>
+            <div style="background:#0f172a;color:#ffffff;padding:10px 12px;border-radius:12px;">
+              <div style="font-size:10px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Totale Mensile</div>
+              <div id="out-dcps-monthly" class="tabular" style="font-size:16px;font-weight:800;color:#34d399;margin-top:2px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card col-5 section-stack" style="gap:12px;">
+          <h2>Glide Path Ultimi 7 Anni (Regola U.1)</h2>
+          <p class="muted" style="margin:0;">Rotazione graduale da <strong>100% Crescita</strong> a <strong>100% Obbligazionario</strong> negli ultimi 7 anni prima dell'uscita.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Anni dall'Uscita</th>
+                  <th class="text-right">Crescita</th>
+                  <th class="text-right">Obbligazionario</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Oltre 7 anni</strong></td><td class="text-right" style="color:#4338ca;font-weight:700;">100%</td><td class="text-right" style="color:#059669;font-weight:700;">0%</td></tr>
+                <tr><td><strong>-7 anni</strong></td><td class="text-right" style="color:#4338ca;font-weight:700;">85%</td><td class="text-right" style="color:#059669;font-weight:700;">15%</td></tr>
+                <tr><td><strong>-6 anni</strong></td><td class="text-right" style="color:#4338ca;font-weight:700;">70%</td><td class="text-right" style="color:#059669;font-weight:700;">30%</td></tr>
+                <tr><td><strong>-5 anni</strong></td><td class="text-right" style="color:#4338ca;font-weight:700;">55%</td><td class="text-right" style="color:#059669;font-weight:700;">45%</td></tr>
+                <tr><td><strong>-4 anni</strong></td><td class="text-right" style="color:#4338ca;font-weight:700;">40%</td><td class="text-right" style="color:#059669;font-weight:700;">60%</td></tr>
+                <tr><td><strong>-3 anni</strong></td><td class="text-right" style="color:#4338ca;font-weight:700;">25%</td><td class="text-right" style="color:#059669;font-weight:700;">75%</td></tr>
+                <tr><td><strong>-2 anni</strong></td><td class="text-right" style="color:#4338ca;font-weight:700;">10%</td><td class="text-right" style="color:#059669;font-weight:700;">90%</td></tr>
+                <tr><td><strong>-1 anno / Uscita</strong></td><td class="text-right" style="color:#4338ca;font-weight:700;">0%</td><td class="text-right" style="color:#059669;font-weight:700;">100%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card section-stack" style="gap:12px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <h2>Registro Versamenti Mensili NATO DCPS</h2>
+            <p class="muted" style="margin:4px 0 0;">Accredita in un clic il versamento mensile configurato e aggiorna le quote.</p>
+          </div>
+          <button id="btn-dcps-quick-add" type="button" class="btn-indigo" style="padding:10px 16px;font-size:13px;"></button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Comparto</th>
+                <th class="text-right">Tuo</th>
+                <th class="text-right">NATO</th>
+                <th class="text-right">Totale</th>
+                <th class="text-center">Azioni</th>
+              </tr>
+            </thead>
+            <tbody id="dcps-log-tbody" class="tabular"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGINA 4: PROIEZIONI 55 / 60 / 65 ==================== -->
+    <section id="tab-projections" class="section-stack hidden">
+      <div class="card section-stack" style="gap:16px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <h2>Proiezione Patrimoniale &amp; Rendita Reale (al Netto dell'Inflazione, al Lordo delle Tasse)</h2>
+            <p class="muted" style="margin:4px 0 0;">
+              I valori <strong>Reali (€ di oggi)</strong> sono depurati dall'inflazione impostata, ma <strong>al lordo delle imposte sulle plusvalenze</strong> (<strong>12,5%</strong> su LU1650488494, <strong>26%</strong> su VALL e Oro SGLN al momento del prelievo).
+            </p>
+          </div>
+          <div class="btn-row">
+            <button class="horizon-btn btn-dark" data-years="24" type="button">2050 • 55 Anni</button>
+            <button class="horizon-btn btn-emerald" data-years="29" type="button">2055 • 60 Anni</button>
+            <button class="horizon-btn btn-dark" data-years="34" type="button">2060 • 65 Anni</button>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="subcard">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+              <span>Rendimento Nominale</span>
+              <strong id="lbl-sim-nom" class="tabular"></strong>
+            </div>
+            <input id="sl-sim-nom" type="range" min="3" max="10" step="0.1" />
+          </div>
+          <div class="subcard">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+              <span>Inflazione Attesa</span>
+              <strong id="lbl-sim-inf" class="tabular"></strong>
+            </div>
+            <input id="sl-sim-inf" type="range" min="0.5" max="5" step="0.1" />
+          </div>
+          <div class="subcard">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+              <span>Prelievo FIRE Annuo</span>
+              <strong id="lbl-sim-with" class="tabular"></strong>
+            </div>
+            <input id="sl-sim-with" type="range" min="2.5" max="5.0" step="0.1" />
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:#64748b;margin-top:4px;">
+              <span>2,5%</span>
+              <span><strong>3,5% std</strong></span>
+              <span>5,0%</span>
+            </div>
+          </div>
+          <div class="subcard">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+              <span>Pensione IT Agg. (da 67a)</span>
+              <strong id="lbl-sim-pens" class="tabular"></strong>
+            </div>
+            <input id="sl-sim-pens" type="range" min="0" max="1200" step="25" />
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:#64748b;margin-top:4px;">
+              <span>0 €</span>
+              <span><strong>400 € std</strong></span>
+              <span>1.200 €</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="combined-chart-box" class="subcard section-stack" style="gap:10px;"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Orizzonte</th>
+                <th class="text-right">Privato Reale</th>
+                <th class="text-right">DCPS Reale</th>
+                <th class="text-right">Totale Reale (Lordo Tasse)</th>
+                <th class="text-right">Rendita Capitale / Mese*</th>
+                <th class="text-right">Totale con Pensione IT / Mese</th>
+              </tr>
+            </thead>
+            <tbody id="proj-tbody" class="tabular"></tbody>
+          </table>
+          <p class="muted" style="font-size:11px;margin-top:8px;">
+            *Nota fiscale: tutti gli importi reali sono espressi in potere d'acquisto di oggi (al netto dell'inflazione) ma <strong>prima delle imposte sulle plusvalenze</strong> (12,5% su titoli di Stato White List come EM35, 26% su VALL e Oro SGLN).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGINA 5: 5 GRAFICI & REGOLE DEL PIANO ==================== -->
+    <section id="tab-combined" class="section-stack hidden">
+      <div class="card section-stack" style="gap:14px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <h2>5 Grafici di Riferimento — 3 Strumenti Privati &amp; 2 Comparti NATO DCPS</h2>
+            <p class="muted" style="margin:4px 0 0;">Seleziona l'orizzonte temporale per confrontare gli andamenti o aggiungi un nuovo punto in locale.</p>
+          </div>
+          <div id="tf-btn-row" class="btn-row"></div>
+        </div>
+
+        <div class="subcard btn-row">
+          <span style="font-size:12px;font-weight:800;">Aggiorna serie:</span>
+          <select id="series-select" style="width:auto;">
+            <option value="vall">1. VALL (IE000VAHT5T0)</option>
+            <option value="em35">2. EM35 (LU1650488494)</option>
+            <option value="sgld">3. Oro SGLN (IE00B4ND3602)</option>
+            <option value="dcpsGrowth">4. DCPS Crescita (IE00BFPM9N11)</option>
+            <option value="dcpsBond">5. DCPS Bond (IE00BFPM9W02)</option>
+          </select>
+          <input id="series-new-val" type="number" step="0.0001" placeholder="Nuovo valore €" style="width:130px;background:#ffffff;" />
+          <button id="btn-add-series-pt" type="button" class="btn-primary-dark">Aggiungi Punto</button>
+          <label class="file-btn btn-dark" style="margin:0;">Importa storico prezzi<input id="input-import-hist" type="file" accept=".json,application/json" class="hidden" /></label>
+        </div>
+
+        <div id="five-charts-grid" class="grid-3"></div>
+      </div>
+
+      <div class="card section-stack" style="gap:14px;">
+        <div>
+          <h2>Regole Operative Complete del Piano — Promemoria Rapido</h2>
+          <p class="muted" style="margin:4px 0 0;">Sintesi completa delle regole di accumulo, difesa con le 4 cartucce, reintegro fiscale, uscita FIRE ed emergenze.</p>
+        </div>
+        <div class="grid-3" style="font-size:12px;line-height:1.5;">
+          <div class="subcard">
+            <h3 style="text-transform:uppercase;margin-bottom:8px;">1. Allocazione Target &amp; Bande</h3>
+            <ul style="margin:0;padding-left:18px;">
+              <li><strong>75% VALL</strong> (<span class="mono">IE000VAHT5T0</span>) — Banda ammessa <strong>70%–80%</strong>.</li>
+              <li><strong>15% EM35</strong> (<span class="mono">LU1650488494</span>) — Banda ammessa <strong>10%–20%</strong>.</li>
+              <li><strong>10% Oro SGLN</strong> (<span class="mono">IE00B4ND3602</span>) — Banda ammessa <strong>7%–13%</strong>.</li>
+              <li><strong>Ribilanciamento ordinario:</strong> si interviene solo quando un comparto esce dalla propria banda riportandolo al centro esatto post-imposta <strong>75 / 15 / 10</strong>.</li>
+            </ul>
+          </div>
+          <div class="subcard subcard-amber">
+            <h3 style="text-transform:uppercase;margin-bottom:8px;">2. Regola delle 4 Cartucce &amp; Reintegro</h3>
+            <ul style="margin:0;padding-left:18px;">
+              <li><strong>1ª Cartuccia (-20% VALL):</strong> impiega il <strong>50%</strong> del comparto primario (EM35 in crisi classica, Oro in stagflazione).</li>
+              <li><strong>2ª Cartuccia (-30% VALL):</strong> impiega il <strong>100% del rimanente</strong> del comparto primario per acquistare VALL a sconto.</li>
+              <li><strong>3ª Cartuccia (-40% VALL):</strong> opzionale solo in stress estremo (<strong>50%</strong> del comparto secondario); <strong>lascia sempre almeno 1 cartuccia in riserva</strong>.</li>
+              <li><strong>Reintegro (-10% / -5% dai massimi):</strong> vendi VALL solo con cartucce usate, peso &gt;80% e risalita in fascia (tassa <strong>26%</strong> sul gain; <strong>12,5%</strong> su EM35).</li>
+            </ul>
+          </div>
+          <div class="subcard" style="background:#ecfdf5;border-color:#a7f3d0;color:#064e3b;">
+            <h3 style="text-transform:uppercase;margin-bottom:8px;">3. Uscita (U.1–U.4) &amp; Emergenze (E.1–E.3)</h3>
+            <ul style="margin:0;padding-left:18px;">
+              <li><strong>U.1 Glide Path (-5/-7 anni):</strong> NATO DCPS da 100% Crescita a 100% Bond; Privato con <strong>scaletta bond a 7 anni</strong>.</li>
+              <li><strong>U.2–U.4 Prelievo 30 Anni:</strong> cuscinetto 12–24 mesi; prelievo <strong>3,5%–4%</strong> ridotto dall'assegno pensione IT (11a M.M. 2ª Cl.).</li>
+              <li><strong>E.1–E.3 Emergenze:</strong> fondo emergenza personale sempre separato; in emergenza preleva prima da lì, mai vendendo VALL sotto il -20%.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+/*
+ * Motore regole del Piano FIRE (VALL 75 / EM35 15 / Oro 10).
+ * Stesso codice per la dashboard (browser) e per il notificatore (Node).
+ * Funzioni pure salvo quelle marcate "esegui*" e raisePeak, che modificano lo stato passato.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.FireEngine = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const KEYS = ['vall', 'em35', 'sgld'];
+  const WEIGHTS = { vall: 0.75, em35: 0.15, sgld: 0.1 };
+  const BANDS = { vall: [70, 80], em35: [10, 20], sgld: [7, 13] };
+  const TAX = { vall: 0.26, em35: 0.125, sgld: 0.26 };
+  const ISIN = { vall: 'IE000VAHT5T0', em35: 'LU1650488494', sgld: 'IE00B4ND3602' };
+  const NAME = { vall: 'VALL', em35: 'EM35', sgld: 'Oro SGLN' };
+  const CART_LABEL = { c1: '1ª', c2: '2ª', c3: '3ª' };
+
+  const n = (v) => {
+    const x = Number(v);
+    return Number.isFinite(x) ? x : 0;
+  };
+  const round = (v, d) => Number(v.toFixed(d));
+
+  const eur2 = (v) =>
+    new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n(v));
+  const pct1 = (v) => `${n(v).toFixed(1).replace('.', ',')}%`;
+  const q2 = (v) => n(v).toFixed(2).replace('.', ',');
+
+  /** Alza il massimo di VALL se il prezzo lo supera. Non tocca le cartucce. */
+  function raisePeak(state) {
+    const a = state.assets.vall;
+    if (n(a.price) > n(a.peakPrice)) {
+      a.peakPrice = n(a.price);
+      return true;
+    }
+    return false;
+  }
+
+  function metrics(state) {
+    const A = state.assets;
+    const C = state.cartridges || {};
+    const val = {};
+    let total = 0;
+    KEYS.forEach((k) => {
+      val[k] = n(A[k].price) * n(A[k].units);
+      total += val[k];
+    });
+    const pct = {};
+    KEYS.forEach((k) => {
+      pct[k] = total > 0 ? (val[k] / total) * 100 : 0;
+    });
+
+    const peak = Math.max(0.0001, n(A.vall.peakPrice) || 0.0001);
+    const cur = n(A.vall.price);
+    const drawdownPct = ((cur - peak) / peak) * 100;
+
+    const usedCartridges = ['c1Used', 'c2Used', 'c3Used'].filter((k) => C[k]).length;
+    const remainingCartridges = Math.max(0, 4 - usedCartridges);
+    // Cartucce da attivare adesso: tutte le soglie superate e non ancora usate, in sequenza.
+    const due = [['c1', -20], ['c2', -30], ['c3', -40]]
+      .filter(([k, t]) => drawdownPct <= t && !C[k + 'Used'])
+      .map(([k]) => k);
+
+    const inDrawdownZone = drawdownPct <= -20;
+    const inReintegroWindow = usedCartridges > 0 && drawdownPct >= -10 && drawdownPct <= -5 && pct.vall > 80;
+    const bandOut =
+      !inDrawdownZone &&
+      usedCartridges === 0 &&
+      total > 0 &&
+      KEYS.some((k) => pct[k] < BANDS[k][0] || pct[k] > BANDS[k][1]);
+
+    const stag = state.regime === 'stagflation';
+    const primaryKey = stag ? 'sgld' : 'em35';
+    const secondaryKey = stag ? 'em35' : 'sgld';
+
+    const alertCount = (due.length ? 1 : 0) + (inReintegroWindow ? 1 : 0) + (bandOut ? 1 : 0);
+    let severity = 'ok';
+    if (due.length) severity = 'red';
+    else if (inReintegroWindow) severity = 'blue';
+    else if (bandOut) severity = 'yellow';
+    else if (usedCartridges > 0) severity = 'crisis';
+
+    return {
+      val, pct, total,
+      vallVal: val.vall, em35Val: val.em35, sgldVal: val.sgld, totalVal: total,
+      vallPct: pct.vall, em35Pct: pct.em35, sgldPct: pct.sgld,
+      peak, drawdownPct,
+      priceAtMinus20: peak * 0.8, priceAtMinus30: peak * 0.7, priceAtMinus40: peak * 0.6,
+      reintegroMinPrice: peak * 0.9, reintegroMaxPrice: peak * 0.95,
+      usedCartridges, remainingCartridges, due,
+      inDrawdownZone, inReintegroWindow, bandOut,
+      alertCount, severity,
+      primaryKey, secondaryKey,
+      primaryDefensive: stag ? 'Oro Fisico ETC (IE00B4ND3602)' : 'Obbligazionario Euro 3–5Y (LU1650488494)',
+      secondaryDefensive: stag ? 'Obbligazionario Euro 3–5Y (LU1650488494)' : 'Oro Fisico ETC (IE00B4ND3602)'
+    };
+  }
+
+  /**
+   * Ordini per le cartucce da attivare. Se il mercato salta più soglie in un giorno
+   * le cartucce scattano insieme: 1ª+2ª = 100% del comparto primario; 3ª = 50% del secondario (opzionale).
+   */
+  function cartridgePlan(state, m) {
+    m = m || metrics(state);
+    const A = state.assets;
+    const steps = [];
+    const mk = (id, key, fraction, cartridges, optional) => {
+      const a = A[key];
+      const units = n(a.units) * fraction;
+      const gross = units * n(a.price);
+      const tax = units * Math.max(0, n(a.price) - n(a.pmc)) * TAX[key];
+      const net = Math.max(0, gross - tax);
+      const label = `${cartridges.map((c) => CART_LABEL[c]).join(' + ')} cartuccia (${Math.round(fraction * 100)}% ${NAME[key]})`;
+      return {
+        id, key, isin: ISIN[key], fraction, cartridges, optional, label,
+        units, gross, tax, net, rate: TAX[key],
+        buyUnits: net / Math.max(0.0001, n(A.vall.price))
+      };
+    };
+    const first = m.due.filter((c) => c !== 'c3');
+    if (first.length) {
+      const fr = first.includes('c1') && !first.includes('c2') ? 0.5 : 1;
+      steps.push(mk('primary', m.primaryKey, fr, first, false));
+    }
+    if (m.due.includes('c3')) steps.push(mk('secondary', m.secondaryKey, 0.5, ['c3'], true));
+    return { due: m.due, steps };
+  }
+
+  /** Riporta i pesi al centro 75/15/10 dopo le imposte. */
+  function rebalancePlan(state, m) {
+    m = m || metrics(state);
+    const A = state.assets;
+    const total = m.total;
+    const gainFrac = (k) => {
+      const p = Math.max(0.0001, n(A[k].price));
+      return Math.max(0, (p - Math.max(0, n(A[k].pmc))) / p);
+    };
+    let post = total;
+    for (let i = 0; i < 20; i++) {
+      let t = 0;
+      KEYS.forEach((k) => {
+        const g = Math.max(0, m.val[k] - post * WEIGHTS[k]);
+        if (g > 0) t += g * gainFrac(k) * TAX[k];
+      });
+      post = total - t;
+    }
+    const sells = [];
+    const buys = [];
+    let totTax = 0;
+    KEYS.forEach((k) => {
+      const target = post * WEIGHTS[k];
+      const diff = m.val[k] - target;
+      const p = Math.max(0.0001, n(A[k].price));
+      if (diff > 25) {
+        const tax = diff * gainFrac(k) * TAX[k];
+        totTax += tax;
+        sells.push({ key: k, isin: ISIN[k], units: diff / p, gross: diff, tax, net: diff - tax, rate: TAX[k], postVal: target });
+      } else if (diff < -25) {
+        buys.push({ key: k, isin: ISIN[k], units: Math.abs(diff) / p, eur: Math.abs(diff), postVal: target });
+      }
+    });
+    return { postTaxTotal: post, totTax, sells, buys };
+  }
+
+  function buyInto(asset, units, price) {
+    const u0 = n(asset.units);
+    const p0 = n(asset.pmc);
+    const u1 = u0 + units;
+    asset.pmc = u1 > 0 ? round((u0 * p0 + units * price) / u1, 4) : p0;
+    asset.units = round(u1, 4);
+  }
+
+  /** Aggiorna quote e PMC come dopo l'esecuzione delle cartucce, e le segna usate. */
+  function eseguiCartucce(state, plan, includeOptional) {
+    const A = state.assets;
+    const done = [];
+    plan.steps.forEach((s) => {
+      if (s.optional && !includeOptional) return;
+      A[s.key].units = round(Math.max(0, n(A[s.key].units) - s.units), 4);
+      buyInto(A.vall, s.buyUnits, n(A.vall.price));
+      s.cartridges.forEach((c) => {
+        state.cartridges[c + 'Used'] = true;
+      });
+      done.push(s.id);
+    });
+    return done;
+  }
+
+  /** Aggiorna quote e PMC dopo un ribilanciamento. Con restoreCartridges rimette tutte le cartucce disponibili. */
+  function eseguiRibilanciamento(state, plan, restoreCartridges) {
+    const A = state.assets;
+    plan.sells.forEach((s) => {
+      A[s.key].units = round(Math.max(0, n(A[s.key].units) - s.units), 4);
+    });
+    plan.buys.forEach((b) => buyInto(A[b.key], b.units, n(A[b.key].price)));
+    if (restoreCartridges) state.cartridges = { c1Used: false, c2Used: false, c3Used: false };
+  }
+
+  /** Avvisi da notificare: solo ciò che richiede un'azione. */
+  function evaluate(state) {
+    const m = metrics(state);
+    const alerts = [];
+    if (m.due.length) {
+      const plan = cartridgePlan(state, m);
+      const lines = [];
+      plan.steps.forEach((s) => {
+        lines.push(
+          `${s.optional ? '(Opzionale, solo stress estremo; lascia sempre almeno 1 cartuccia in riserva) ' : ''}` +
+            `Vendi ${q2(s.units)} quote di ${NAME[s.key]} (${s.isin}): lordo ${eur2(s.gross)}, tasse ${eur2(s.tax)}, netto ${eur2(s.net)}.`
+        );
+        lines.push(`Poi acquista ${q2(s.buyUnits)} quote di VALL (IE000VAHT5T0) con il netto.`);
+      });
+      alerts.push({
+        id: 'cartridge:' + m.due.join('+'),
+        level: 'red',
+        title: `Attiva ${m.due.map((c) => CART_LABEL[c]).join(' + ')} cartuccia — VALL a ${pct1(m.drawdownPct)} dal massimo`,
+        lines
+      });
+    }
+    if (m.inReintegroWindow || m.bandOut) {
+      const plan = rebalancePlan(state, m);
+      if (plan.sells.length || plan.buys.length) {
+        const lines = [];
+        plan.sells.forEach((s) =>
+          lines.push(`Vendi ${q2(s.units)} quote di ${NAME[s.key]} (${s.isin}): lordo ${eur2(s.gross)}, tasse ${eur2(s.tax)}, netto ${eur2(s.net)}.`)
+        );
+        plan.buys.forEach((b) => lines.push(`Acquista ${q2(b.units)} quote di ${NAME[b.key]} (${b.isin}): ${eur2(b.eur)}.`));
+        lines.push(`Imposta stimata ${eur2(plan.totTax)}; totale dopo le tasse ${eur2(plan.postTaxTotal)}.`);
+        if (m.inReintegroWindow) lines.push('Dopo l’esecuzione le cartucce tornano tutte disponibili.');
+        alerts.push({
+          id: m.inReintegroWindow ? 'reintegro' : 'rebalance',
+          level: m.inReintegroWindow ? 'blue' : 'yellow',
+          title: m.inReintegroWindow
+            ? `Ripristina le cartucce — VALL a ${pct1(m.drawdownPct)} dal massimo, peso ${pct1(m.vallPct)}`
+            : `Ribilancia: pesi ${pct1(m.vallPct)} / ${pct1(m.em35Pct)} / ${pct1(m.sgldPct)} (target 75/15/10)`,
+          lines
+        });
+      }
+    }
+    return { metrics: m, alerts };
+  }
+
+  return {
+    KEYS, WEIGHTS, BANDS, TAX, ISIN, NAME,
+    raisePeak, metrics, cartridgePlan, rebalancePlan, evaluate,
+    eseguiCartucce, eseguiRibilanciamento, fmt: { eur2, pct1, q2 }
+  };
+});
+
+  </script>
+  <script>
+    (function () {
+      'use strict';
+      const E = window.FireEngine;
+
+      const STORAGE_KEY = 'fire_control_room_v1_standalone';
+
+      const INITIAL_STATE = {
+        version: 'Fire control room V1',
+        regime: 'normal',
+        cartridges: { c1Used: false, c2Used: false, c3Used: false },
+        initialCapitalTarget: 125000,
+        pacCompleted: 12,
+        assets: {
+          vall: {
+            isin: 'IE000VAHT5T0',
+            ticker: 'VALL',
+            name: 'Vanguard FTSE Global All-Cap UCITS ETF',
+            price: 4.2265,
+            peakPrice: 4.505,
+            units: 22181.47,
+            pmc: 4.05
+          },
+          em35: {
+            isin: 'LU1650488494',
+            ticker: 'EM35',
+            name: 'Amundi Euro Government Bond 3-5Y UCITS ETF',
+            price: 151.25,
+            units: 123.97,
+            pmc: 148.5
+          },
+          sgld: {
+            isin: 'IE00B4ND3602',
+            ticker: 'SGLN',
+            name: 'iShares Physical Gold ETC',
+            price: 63.11,
+            units: 198.07,
+            pmc: 56.0
+          }
+        },
+        taxCalc: {
+          sourceAsset: 'vall',
+          netNeeded: 9375,
+          sellPrice: 4.2265,
+          pmc: 4.05
+        },
+        dcps: {
+          growthIsin: 'IE00BFPM9N11',
+          growthUnits: 28.5,
+          growthNav: 442.7,
+          bondIsin: 'IE00BFPM9W02',
+          bondUnits: 0.0,
+          bondNav: 112.51,
+          personalMonthly: 350,
+          natoMonthly: 700,
+          contributionsLog: [
+            {
+              id: 'dcps-init-1',
+              date: '2026-11-01',
+              personal: 350,
+              nato: 700,
+              fund: 'Crescita (IE00BFPM9N11)'
+            }
+          ]
+        },
+        simulator: {
+          horizonYears: 29,
+          nominalReturn: 6.5,
+          inflation: 2.2,
+          withdrawalRate: 3.5,
+          italianPensionMonthly: 400
+        },
+        marketHistory: {
+          vall: [{ d: '2026-11-27', v: 4.2265 }],
+          em35: [{ d: '2026-11-27', v: 151.25 }],
+          sgld: [{ d: '2026-11-27', v: 63.11 }],
+          dcpsGrowth: [{ d: '2026-11-27', v: 442.7 }],
+          dcpsBond: [{ d: '2026-11-27', v: 112.51 }]
+        },
+        operations: [
+          {
+            id: 'op-init-1',
+            date: '2026-11-26',
+            type: 'Ribilanciamento Bande',
+            vallPrice: 4.2265,
+            amount: 125000,
+            taxPaid: 0,
+            notes: 'Assetto iniziale 75% VALL / 15% EM35 / 10% Oro SGLN'
+          }
+        ]
+      };
+
+      function clone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return clone(INITIAL_STATE);
+          const parsed = JSON.parse(raw);
+          return {
+            ...clone(INITIAL_STATE),
+            ...parsed,
+            cartridges: { ...INITIAL_STATE.cartridges, ...(parsed.cartridges || {}) },
+            assets: {
+              vall: { ...INITIAL_STATE.assets.vall, ...(parsed.assets?.vall || {}) },
+              em35: { ...INITIAL_STATE.assets.em35, ...(parsed.assets?.em35 || {}) },
+              sgld: { ...INITIAL_STATE.assets.sgld, ...(parsed.assets?.sgld || {}) }
+            },
+            taxCalc: { ...INITIAL_STATE.taxCalc, ...(parsed.taxCalc || {}) },
+            dcps: { ...INITIAL_STATE.dcps, ...(parsed.dcps || {}) },
+            simulator: { ...INITIAL_STATE.simulator, ...(parsed.simulator || {}) },
+            marketHistory: { ...INITIAL_STATE.marketHistory, ...(parsed.marketHistory || {}) }
+          };
+        } catch (_) {
+          return clone(INITIAL_STATE);
+        }
+      }
+
+      let state = loadState();
+      let activeTab = 'home';
+      let chartTimeframe = 'MAX';
+      let selectedProjIdx = null;
+      let toastTimer = null;
+
+      const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyAlJ1oRlsDcuOju-V0MawwBmuj2IyzXZVQ",
+        authDomain: "fire-control-room-v3-279fc.firebaseapp.com",
+        projectId: "fire-control-room-v3-279fc",
+        storageBucket: "fire-control-room-v3-279fc.firebasestorage.app",
+        messagingSenderId: "170105037393",
+        appId: "1:170105037393:web:27c3cd40eb3679cabe0e70"
+      };
+
+      let db = null;
+      let docRef = null;
+      let isApplyingRemote = false;
+      let saveDebounce = null;
+
+      function setSyncStatus(label, cls) {
+        const el = document.getElementById('cloud-sync-pill');
+        if (!el) return;
+        el.textContent = label;
+        el.className = 'pill ' + cls;
+      }
+
+      function mergeState(parsed) {
+        return {
+          ...clone(INITIAL_STATE),
+          ...parsed,
+          cartridges: { ...INITIAL_STATE.cartridges, ...(parsed.cartridges || {}) },
+          assets: {
+            vall: { ...INITIAL_STATE.assets.vall, ...(parsed.assets?.vall || {}) },
+            em35: { ...INITIAL_STATE.assets.em35, ...(parsed.assets?.em35 || {}) },
+            sgld: { ...INITIAL_STATE.assets.sgld, ...(parsed.assets?.sgld || {}) }
+          },
+          taxCalc: { ...INITIAL_STATE.taxCalc, ...(parsed.taxCalc || {}) },
+          dcps: { ...INITIAL_STATE.dcps, ...(parsed.dcps || {}) },
+          simulator: { ...INITIAL_STATE.simulator, ...(parsed.simulator || {}) },
+          marketHistory: { ...INITIAL_STATE.marketHistory, ...(parsed.marketHistory || {}) }
+        };
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+        if (!docRef || isApplyingRemote) return;
+        setSyncStatus('Salvataggio...', 'pill-amber');
+        clearTimeout(saveDebounce);
+        saveDebounce = setTimeout(() => {
+          state.updatedAt = new Date().toISOString();
+          docRef.set(JSON.parse(JSON.stringify(state)), { merge: true })
+            .then(() => setSyncStatus('Cloud Sync OK', 'pill-emerald'))
+            .catch(() => setSyncStatus('Offline (Locale)', 'pill-rose'));
+        }, 400);
+      }
+
+      function initCloudSync() {
+        try {
+          if (!window.firebase) return;
+          if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+          db = firebase.firestore();
+          docRef = db.collection('fire_control_room').doc('main_portfolio');
+
+          docRef.onSnapshot((snap) => {
+            if (snap.metadata.hasPendingWrites) return;
+            if (!snap.exists) {
+              docRef.set(JSON.parse(JSON.stringify(state)))
+                .then(() => setSyncStatus('Cloud Inizializzato', 'pill-emerald'))
+                .catch(() => setSyncStatus('Errore Regole DB', 'pill-rose'));
+              return;
+            }
+            const remote = snap.data();
+            isApplyingRemote = true;
+            state = mergeState(remote);
+            try {
+              window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (_) {}
+            syncInputs();
+            renderAll();
+            isApplyingRemote = false;
+            setSyncStatus('Cloud Sync OK', 'pill-emerald');
+          }, () => {
+            setSyncStatus('Offline / Controlla Regole', 'pill-rose');
+          });
+        } catch (_) {
+          setSyncStatus('Solo Locale', 'pill-rose');
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
+      }
+
+      const fmtEUR = (v) =>
+        new Intl.NumberFormat('it-IT', {
+          style: 'currency',
+          currency: 'EUR',
+          maximumFractionDigits: 0
+        }).format(Number.isFinite(v) ? v : 0);
+
+      const fmtEUR2 = (v) =>
+        new Intl.NumberFormat('it-IT', {
+          style: 'currency',
+          currency: 'EUR',
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }).format(Number.isFinite(v) ? v : 0);
+
+      const fmtPct = (v) => `${(Number.isFinite(v) ? v : 0).toFixed(1).replace('.', ',')}%`;
+
+      const esc = (s) =>
+        String(s ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+
+      function getMetrics() {
+        if (E.raisePeak(state)) {
+          saveState();
+          document.getElementById('in-vall-peak').value = state.assets.vall.peakPrice;
+        }
+        return E.metrics(state);
+      }
+
+      function logOp(type, amount, tax, notes) {
+        state.operations.unshift({
+          id: 'op-' + Date.now() + Math.random().toString(36).slice(2, 6),
+          date: new Date().toISOString().slice(0, 10),
+          type,
+          vallPrice: Number(state.assets.vall.price) || 0,
+          amount: Math.round(amount),
+          taxPaid: Math.round(tax),
+          notes
+        });
+      }
+
+      function peakControlHtml(bg, border) {
+        return `
+          <div style="display:flex;gap:8px;align-items:center;background:${bg};padding:6px 10px;border-radius:12px;border:1px solid ${border};">
+            <input id="in-manual-peak" type="number" step="0.0001" value="${state.assets.vall.peakPrice}" style="width:95px;padding:6px 8px;font-size:12px;" />
+            <button id="btn-set-peak" type="button" class="btn-primary-dark">Fissa Nuovo Max</button>
+          </div>`;
+      }
+
+      function bindPeakControl() {
+        document.getElementById('btn-set-peak').onclick = () => {
+          const v = Number(document.getElementById('in-manual-peak').value);
+          const nextPeak = v > 0 ? v : Math.max(state.assets.vall.peakPrice, state.assets.vall.price);
+          state.assets.vall.peakPrice = nextPeak;
+          state.cartridges = { c1Used: false, c2Used: false, c3Used: false };
+          saveState();
+          syncInputs();
+          renderAll();
+          showToast(`Nuovo massimo VALL fissato a ${fmtEUR2(nextPeak)}; ciclo cartucce azzerato.`);
+        };
+      }
+
+      function renderHome() {
+        const m = getMetrics();
+        const badge = document.getElementById('nav-alert-badge');
+        if (m.alertCount > 0) {
+          badge.textContent = String(m.alertCount);
+          badge.className = `notif-badge ${
+            m.severity === 'red' ? '' : m.severity === 'blue' ? 'sev-blue' : 'sev-yellow'
+          }`;
+        } else {
+          badge.classList.add('hidden');
+        }
+
+        const sBanner = document.getElementById('status-banner');
+        if (m.severity === 'red') {
+          const cl = { c1: '1ª', c2: '2ª', c3: '3ª' };
+          const first = m.due.filter((c) => c !== 'c3');
+          const parts = [];
+          if (first.length) parts.push(`${first.map((c) => cl[c]).join(' + ')} cartuccia su ${m.primaryDefensive}`);
+          if (m.due.includes('c3')) parts.push(`3ª opzionale su ${m.secondaryDefensive}, lasciando sempre una cartuccia in riserva`);
+          const cartMsg = `Soglia superata: attiva ${parts.join('; ')}.`;
+          sBanner.className = 'banner banner-rose';
+          sBanner.innerHTML = `
+            <div>
+              <span class="pill pill-rose" style="margin-bottom:6px;">Allarme Critico • Attivazione Cartuccia</span>
+              <h2 style="text-transform:uppercase;">${esc(cartMsg)}</h2>
+              <p style="margin:4px 0 0;font-size:12px;">
+                Drawdown VALL: <strong>${fmtPct(m.drawdownPct)}</strong> • Pesi attuali: <strong>${fmtPct(m.vallPct)} / ${fmtPct(m.em35Pct)} / ${fmtPct(m.sgldPct)}</strong>. Vai alla Pagina 2 per le quote esatte.
+              </p>
+            </div>
+            <button id="btn-go-ops-alert" type="button" style="background:#e11d48;color:#ffffff;padding:9px 14px;box-shadow:0 3px 10px rgba(225,29,72,0.25);">Attiva Cartuccia →</button>
+          `;
+          document.getElementById('btn-go-ops-alert').onclick = () => switchTab('ops');
+        } else if (m.severity === 'blue') {
+          sBanner.className = 'banner banner-sky';
+          sBanner.innerHTML = `
+            <div>
+              <span class="pill" style="background:#dbeafe;color:#1e40af;margin-bottom:6px;">Ripristino Cartucce • Finestra -10% / -5%</span>
+              <h2>Finestra Attiva per il Ripristino delle Cartucce Difensive</h2>
+              <p style="margin:4px 0 0;font-size:12px;">
+                VALL è a <strong>${fmtPct(m.drawdownPct)}</strong> dal massimo (${fmtEUR2(state.assets.vall.peakPrice)}) con peso <strong>${fmtPct(m.vallPct)} (&gt;80%)</strong>. Vendi l'eccedenza VALL (tassa 26%) per ripristinare le cartucce.
+              </p>
+            </div>
+            <button id="btn-go-ops-sky" type="button" style="background:#2563eb;color:#ffffff;padding:9px 14px;box-shadow:0 3px 10px rgba(37,99,235,0.22);">Ripristina Cartuccia →</button>
+          `;
+          document.getElementById('btn-go-ops-sky').onclick = () => switchTab('ops');
+        } else if (m.severity === 'yellow') {
+          sBanner.className = 'banner banner-amber';
+          sBanner.innerHTML = `
+            <div>
+              <span class="pill pill-amber" style="margin-bottom:6px;">Avviso • Ribilanciamento Bande</span>
+              <h2>Ribilanciamento Consigliato: Componente Fuori Banda</h2>
+              <p style="margin:4px 0 0;font-size:12px;">
+                Pesi attuali: <strong>VALL ${fmtPct(m.vallPct)}</strong> (70–80%) • <strong>EM35 ${fmtPct(m.em35Pct)}</strong> (10–20%) • <strong>Oro ${fmtPct(m.sgldPct)}</strong> (7–13%). Riporta al centro 75/15/10 post-imposta.
+              </p>
+            </div>
+            <button id="btn-go-ops-band" type="button" style="background:#eab308;color:#0f172a;padding:9px 14px;box-shadow:0 3px 10px rgba(202,138,4,0.22);">Vai al Ribilanciamento →</button>
+          `;
+          document.getElementById('btn-go-ops-band').onclick = () => switchTab('ops');
+        } else if (m.severity === 'crisis') {
+          sBanner.className = 'banner banner-violet';
+          sBanner.innerHTML = `
+            <div>
+              <span class="pill" style="background:#ede9fe;color:#5b21b6;margin-bottom:6px;">Crisi in corso • Ribilanciamento attivo</span>
+              <h2>Cartucce disponibili ${m.remainingCartridges}/4: difesa attiva, ribilanciamento ordinario sospeso</h2>
+              <p style="margin:4px 0 0;font-size:12px;">
+                VALL è a <strong>${fmtPct(m.drawdownPct)}</strong> dal massimo (${fmtEUR2(state.assets.vall.peakPrice)}), peso <strong>${fmtPct(m.vallPct)}</strong>. Nessuna azione adesso: attendi la finestra di ripristino (-10% / -5% con VALL &gt;80%) o la prossima soglia.
+              </p>
+            </div>
+            ${peakControlHtml('#ffffff', '#c4b5fd')}
+          `;
+          bindPeakControl();
+        } else {
+          sBanner.className = 'banner banner-emerald';
+          sBanner.innerHTML = `
+            <div>
+              <h2>Portafoglio Regolare — Nessuna Azione Urgente</h2>
+              <p style="margin:4px 0 0;font-size:12px;">
+                Drawdown VALL dal massimo (${fmtEUR2(state.assets.vall.peakPrice)}): <strong>${fmtPct(m.drawdownPct)}</strong> • Cartucce disponibili: <strong>${m.remainingCartridges}/4</strong>.
+              </p>
+            </div>
+            ${peakControlHtml('#ffffff', '#a7f3d0')}
+          `;
+          bindPeakControl();
+        }
+
+        document.getElementById('out-vall-meta').innerHTML = `Peso: <strong>${fmtPct(m.vallPct)}</strong> • PMC ${fmtEUR2(state.assets.vall.pmc)}`;
+        document.getElementById('out-vall-val').textContent = fmtEUR2(m.vallVal);
+        document.getElementById('out-em35-meta').innerHTML = `Peso: <strong>${fmtPct(m.em35Pct)}</strong> • PMC ${fmtEUR2(state.assets.em35.pmc)}`;
+        document.getElementById('out-em35-val').textContent = fmtEUR2(m.em35Val);
+        document.getElementById('out-sgld-meta').innerHTML = `Peso: <strong>${fmtPct(m.sgldPct)}</strong> • PMC ${fmtEUR2(state.assets.sgld.pmc)}`;
+        document.getElementById('out-sgld-val').textContent = fmtEUR2(m.sgldVal);
+
+        const isStag = state.regime === 'stagflation';
+        const slRegime = document.getElementById('sl-regime');
+        if (slRegime) slRegime.checked = isStag;
+        const lblNorm = document.getElementById('lbl-regime-normal');
+        const lblStag = document.getElementById('lbl-regime-stag');
+        if (lblNorm) lblNorm.className = !isStag ? 'regime-opt active-normal' : 'regime-opt';
+        if (lblStag) lblStag.className = isStag ? 'regime-opt active-stag' : 'regime-opt';
+
+        document.getElementById('thresholds-cards').innerHTML = `
+          <div class="subcard subcard-amber">
+            <div style="font-weight:700;font-size:12px;">Soglia -20% (1ª Cartuccia — 50%)</div>
+            <div class="tabular" style="font-size:16px;font-weight:800;color:#0f172a;margin:3px 0;">${fmtEUR2(m.priceAtMinus20)}</div>
+            <div style="font-size:11px;">${m.drawdownPct <= -20 ? 'RAGGIUNTA — Attiva 1ª cartuccia (50%)' : `Mancano ${fmtEUR2(Math.max(0, state.assets.vall.price - m.priceAtMinus20))}`}</div>
+          </div>
+          <div class="subcard subcard-rose">
+            <div style="font-weight:700;font-size:12px;">Soglia -30% (2ª Cartuccia — 100% Rim.)</div>
+            <div class="tabular" style="font-size:16px;font-weight:800;color:#0f172a;margin:3px 0;">${fmtEUR2(m.priceAtMinus30)}</div>
+            <div style="font-size:11px;">${m.drawdownPct <= -30 ? 'RAGGIUNTA — Attiva 2ª cartuccia (residuo)' : `Mancano ${fmtEUR2(Math.max(0, state.assets.vall.price - m.priceAtMinus30))}`}</div>
+          </div>
+          <div class="subcard subcard-purple">
+            <div style="font-weight:700;font-size:12px;">Soglia -40% (3ª Cartuccia Opz.)</div>
+            <div class="tabular" style="font-size:16px;font-weight:800;color:#0f172a;margin:3px 0;">${fmtEUR2(m.priceAtMinus40)}</div>
+            <div style="font-size:11px;">${m.drawdownPct <= -40 ? 'RAGGIUNTA — Valuta 3ª (lascia 4ª riserva)' : `Mancano ${fmtEUR2(Math.max(0, state.assets.vall.price - m.priceAtMinus40))}`}</div>
+          </div>
+          <div class="subcard ${m.inReintegroWindow ? 'subcard-sky-active' : 'subcard-sky'}">
+            <div style="font-weight:800;font-size:12px;display:flex;justify-content:space-between;align-items:center;">
+              <span>Finestra Reintegro (-10% / -5%)</span>
+              ${m.inReintegroWindow ? '<span class="pill" style="background:#ffffff;color:#0c4a6e;">AGIRE ORA</span>' : ''}
+            </div>
+            <div class="tabular" style="font-size:16px;font-weight:800;margin:3px 0;${m.inReintegroWindow ? 'color:#ffffff;' : 'color:#0f172a;'}">
+              ${fmtEUR2(m.reintegroMinPrice)} – ${fmtEUR2(m.reintegroMaxPrice)}
+            </div>
+            <div style="font-size:11px;font-weight:600;">
+              ${m.inReintegroWindow ? 'ATTIVA (VALL >80% e -10%/-5%) — Ricarica cartucce' : 'Solo con cartucce usate, VALL >80% e tra -10% e -5%'}
+            </div>
+          </div>
+        `;
+
+        const maxScaleDd = 50;
+        const clampedDd = Math.min(maxScaleDd, Math.max(0, -m.drawdownPct));
+        const markerPct = (clampedDd / maxScaleDd) * 100;
+        let zoneLabel = 'Zona Normale (0% a -20%)';
+        if (m.usedCartridges > 0 && m.drawdownPct >= -10 && m.drawdownPct <= -5) {
+          zoneLabel = 'Finestra Reintegro (-10% / -5%)';
+        } else if (m.drawdownPct <= -40) {
+          zoneLabel = 'Soglia -40% (3ª Cartuccia Opzionale)';
+        } else if (m.drawdownPct <= -30) {
+          zoneLabel = 'Soglia -30% (2ª Cartuccia)';
+        } else if (m.drawdownPct <= -20) {
+          zoneLabel = 'Soglia -20% (1ª Cartuccia)';
+        }
+
+        document.getElementById('drawdown-bar-box').innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:12px;margin-bottom:8px;">
+            <strong>Stato VALL vs. Massimo (${fmtEUR2(state.assets.vall.peakPrice)}): <span style="color:#be123c;">${fmtPct(m.drawdownPct)}</span></strong>
+            <span class="pill" style="background:#ffffff;border:1px solid #cbd5e1;color:#1e293b;">${esc(zoneLabel)}</span>
+          </div>
+          <div style="position:relative;height:18px;border-radius:999px;background:#e2e8f0;border:1px solid #cbd5e1;">
+            <div style="height:100%;width:100%;border-radius:999px;overflow:hidden;display:flex;">
+              <div style="width:40%;background:rgba(110,231,183,0.65);"></div>
+              <div style="width:20%;background:rgba(252,211,77,0.7);"></div>
+              <div style="width:20%;background:rgba(253,164,175,0.7);"></div>
+              <div style="width:20%;background:rgba(216,180,254,0.7);"></div>
+            </div>
+            ${m.usedCartridges > 0 ? '<div style="position:absolute;top:0;bottom:0;left:10%;width:10%;background:rgba(14,165,233,0.45);border-left:2px solid #0369a1;border-right:2px solid #0369a1;"></div>' : ''}
+            <div style="position:absolute;top:-4px;bottom:-4px;left:${markerPct}%;width:12px;margin-left:-6px;border-radius:999px;background:#0f172a;box-shadow:0 0 0 2px #ffffff;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#475569;margin-top:6px;">
+            <span>0% (Max)</span>
+            <span>-10%/-5% Reint.</span>
+            <span>-20% (1ª)</span>
+            <span>-30% (2ª)</span>
+            <span>-40% (3ª)</span>
+            <span>-50%</span>
+          </div>
+        `;
+
+        [
+          { id: 'btn-c1', key: 'c1Used', lbl: '1ª Cartuccia (-20%)', sub: `50% ${m.primaryDefensive}` },
+          { id: 'btn-c2', key: 'c2Used', lbl: '2ª Cartuccia (-30%)', sub: `100% rim. ${m.primaryDefensive}` },
+          { id: 'btn-c3', key: 'c3Used', lbl: '3ª Cartuccia (-40%)', sub: `50% ${m.secondaryDefensive}` }
+        ].forEach((c) => {
+          const used = state.cartridges[c.key];
+          const el = document.getElementById(c.id);
+          el.className = used ? 'subcard cart-toggle-btn subcard-rose' : 'subcard cart-toggle-btn';
+          if (!used) {
+            el.style.background = '#ecfdf5';
+            el.style.borderColor = '#a7f3d0';
+            el.style.color = '#064e3b';
+          } else {
+            el.style.background = '';
+            el.style.borderColor = '';
+            el.style.color = '';
+          }
+          el.innerHTML = `
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;opacity:0.8;">${c.lbl}</div>
+            <div class="cart-toggle-sub" title="${esc(c.sub)}">${esc(c.sub)}</div>
+            <span class="pill" style="background:#ffffff;color:#0f172a;margin-top:2px;">${used ? 'USATA' : 'PRONTA'}</span>
+          `;
+        });
+
+        document.getElementById('out-total-priv').textContent = fmtEUR2(m.totalVal);
+        document.getElementById('out-carts-rem').textContent = `Cartucce: ${m.remainingCartridges}/4`;
+
+        const bands = [
+          { name: 'VALL (IE000VAHT5T0)', val: m.vallVal, pct: m.vallPct, min: 70, max: 80, target: 75 },
+          { name: 'EM35 (LU1650488494)', val: m.em35Val, pct: m.em35Pct, min: 10, max: 20, target: 15 },
+          { name: 'Oro SGLN (IE00B4ND3602)', val: m.sgldVal, pct: m.sgldPct, min: 7, max: 13, target: 10 }
+        ];
+        const suspended = m.inDrawdownZone || m.usedCartridges > 0;
+        document.getElementById('bands-container').innerHTML = bands
+          .map((b) => {
+            const ok = suspended || (b.pct >= b.min && b.pct <= b.max);
+            const pos = Math.min(99, Math.max(1, b.pct));
+            return `
+              <div class="subcard">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <div>
+                    <div style="font-size:12px;font-weight:800;">${esc(b.name)}</div>
+                    <div class="tabular" style="font-size:13px;font-weight:800;">${fmtEUR2(b.val)}</div>
+                  </div>
+                  <span class="pill ${ok ? 'pill-emerald' : 'pill-rose'}">${fmtPct(b.pct)} • ${suspended ? 'Difesa drawdown' : ok ? 'In banda' : 'Fuori banda'}</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-band" style="left:${b.min}%;width:${b.max - b.min}%;"></div>
+                  <div class="bar-marker" style="left:${pos}%;"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-top:4px;">
+                  <span>0%</span>
+                  <span>Banda ${b.min}%–${b.max}% (Target ${b.target}%)</span>
+                  <span>100%</span>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function renderOps() {
+        const m = getMetrics();
+        const cap = Math.max(1000, Number(state.initialCapitalTarget) || 125000);
+        document.getElementById('out-init-targets').innerHTML = `
+          <div>VALL (75%): <strong>${fmtEUR(cap * 0.75)}</strong></div>
+          <div>EM35 (15%): <strong>${fmtEUR(cap * 0.15)}</strong> • Oro (10%): <strong>${fmtEUR(cap * 0.1)}</strong></div>
+        `;
+
+        document.getElementById('out-pac-title').textContent = `Storico & Avanzamento 12 Entrate su ${fmtEUR(cap)}`;
+        document.getElementById('out-pac-sub').innerHTML = `~${fmtEUR(cap / 12)}/rata: <strong>${fmtEUR((cap / 12) * 0.75)} VALL</strong> (75%) • <strong>${fmtEUR((cap / 12) * 0.15)} EM35</strong> (15%) • <strong>${fmtEUR((cap / 12) * 0.1)} Oro SGLN</strong> (10%)`;
+        document.getElementById('out-pac-badge').textContent = `${state.pacCompleted} / 12 Entrate (${fmtEUR((state.pacCompleted / 12) * cap)})`;
+
+        const pacGrid = document.getElementById('pac-grid');
+        pacGrid.innerHTML = '';
+        for (let i = 1; i <= 12; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `pac-btn ${i <= state.pacCompleted ? 'done' : ''}`;
+          btn.textContent = `Rata ${i}`;
+          btn.onclick = () => {
+            state.pacCompleted = state.pacCompleted === i ? i - 1 : i;
+            saveState();
+            renderOps();
+          };
+          pacGrid.appendChild(btn);
+        }
+
+        const cp = E.cartridgePlan(state, m);
+        const cBox = document.getElementById('cartridge-exec-box');
+        const cartLbl = { c1: '1ª', c2: '2ª', c3: '3ª' };
+        const rateLbl = (r) => (r === 0.125 ? '12,5%' : '26%');
+        if (cp.steps.length) {
+          cBox.className = 'subcard subcard-amber section-stack';
+          cBox.innerHTML = `
+            <div>
+              <span class="pill pill-amber">Cartucce Attivabili Ora</span>
+              <h3 style="margin-top:6px;">${esc(cp.due.map((c) => cartLbl[c]).join(' + '))} cartuccia: VALL a ${fmtPct(m.drawdownPct)} dal massimo</h3>
+              <p class="muted" style="margin:4px 0 0;">Se il mercato salta più soglie in un giorno, le cartucce scattano insieme.</p>
+            </div>
+            ${cp.steps
+              .map(
+                (s) => `
+              <div class="subcard" style="background:#ffffff;">
+                <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#92400e;margin-bottom:8px;">${esc(s.label)}${s.optional ? ' • opzionale, lascia sempre una cartuccia in riserva' : ''}</div>
+                <div class="grid-2" style="font-size:12px;">
+                  <div>
+                    <div style="font-weight:800;font-size:13px;margin-bottom:4px;">1. Vendi ${s.units.toFixed(2)} quote di ${E.NAME[s.key]} (${s.isin})</div>
+                    <div>Lordo: <strong>${fmtEUR2(s.gross)}</strong> • Tax (${rateLbl(s.rate)}): <strong>${fmtEUR2(s.tax)}</strong> • Netto: <strong>${fmtEUR2(s.net)}</strong></div>
+                  </div>
+                  <div>
+                    <div style="font-weight:800;font-size:13px;margin-bottom:4px;">2. Acquista ${s.buyUnits.toFixed(2)} quote di VALL (IE000VAHT5T0)</div>
+                    <div>Investi il netto (${fmtEUR2(s.net)}) al prezzo attuale di ${fmtEUR2(state.assets.vall.price)}.</div>
+                  </div>
+                </div>
+                <div style="margin-top:10px;"><button type="button" class="btn-primary-dark" data-exec-step="${s.id}">Segna eseguito e aggiorna quote</button></div>
+              </div>`
+              )
+              .join('')}
+          `;
+        } else {
+          cBox.className = 'subcard section-stack';
+          cBox.innerHTML = `<div><span class="pill pill-dark">Cartucce in Standby</span><h3 style="margin-top:6px;">Nessuna soglia (-20% / -30% / -40%) da attivare ora</h3></div>`;
+        }
+        cBox.querySelectorAll('[data-exec-step]').forEach((b) => {
+          b.onclick = () => {
+            const pl = E.cartridgePlan(state, getMetrics());
+            const st = pl.steps.find((x) => x.id === b.getAttribute('data-exec-step'));
+            if (!st) return;
+            E.eseguiCartucce(state, { steps: [st] }, true);
+            logOp(`Cartuccia ${st.cartridges.map((c) => cartLbl[c]).join(' + ')}`, st.net, st.tax, `Vendute ${st.units.toFixed(2)} quote ${E.NAME[st.key]}, acquistate ${st.buyUnits.toFixed(2)} quote VALL`);
+            saveState();
+            syncInputs();
+            renderAll();
+            showToast('Cartuccia segnata come eseguita: quote, PMC e registro aggiornati.');
+          };
+        });
+
+        const rb = E.rebalancePlan(state, m);
+        const sells = rb.sells;
+        const buys = rb.buys;
+        const totTax = rb.totTax;
+        const postTaxTotal = rb.postTaxTotal;
+        const isReconstruct = m.inReintegroWindow;
+        const isOutBand = m.bandOut;
+        const hasAction = (isReconstruct || isOutBand) && (sells.length > 0 || buys.length > 0);
+
+        let headline = 'Portafoglio già centrato su 75% / 15% / 10%';
+        if (isReconstruct) headline = 'Finestra Ripristino Attiva (-10%/-5% e VALL >80%) → Ripristino Cartucce al Centro Esatto 75% / 15% / 10%';
+        else if (m.due.length) headline = 'Soglia Drawdown Rotta: Ribilanciamento Bande Sospeso — Usa la Cartuccia Sopra';
+        else if (m.usedCartridges > 0) headline = `Crisi in corso (cartucce usate: ${m.usedCartridges}): ribilanciamento bande sospeso; ripristino solo tra -10% e -5% con VALL >80%`;
+        else if (isOutBand) headline = 'Ribilanciamento Fuori Banda → Ritorno al Centro Esatto Post-Imposta 75% / 15% / 10%';
+
+        const rBox = document.getElementById('rebalance-exec-box');
+        rBox.className = hasAction ? (isReconstruct ? 'subcard subcard-sky section-stack' : 'subcard subcard-amber section-stack') : 'subcard section-stack';
+        rBox.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <span class="pill ${hasAction ? (isReconstruct ? 'pill' : 'pill-amber') : 'pill-emerald'}" style="${isReconstruct && hasAction ? 'background:#2563eb;color:#ffffff;' : ''}">${hasAction ? (isReconstruct ? 'Ripristino Cartucce Attivo' : 'Ribilanciamento Consigliato') : 'Nessun Ripristino / Ribilanciamento Attivo'}</span>
+              <h3 style="margin-top:6px;">${esc(headline)}</h3>
+            </div>
+            ${hasAction ? `<span class="pill" style="background:#ffffff;border:1px solid #cbd5e1;color:#0f172a;">Imposta stimata: ${fmtEUR2(totTax)} • Post-tasse: ${fmtEUR2(postTaxTotal)}</span>` : ''}
+          </div>
+          ${
+            hasAction
+              ? `<div class="grid-2" style="font-size:12px;">
+                  <div style="background:#ffffff;padding:12px;border-radius:10px;border:1px solid #e2e8f0;">
+                    <div style="font-size:11px;font-weight:800;color:#9f1239;text-transform:uppercase;margin-bottom:6px;">Passo 1 — Ordini di Vendita Trade Republic</div>
+                    ${sells.map((s) => `<div style="margin-bottom:6px;"><strong>Vendi ${s.units.toFixed(2)} quote di ${E.NAME[s.key]} (${s.isin})</strong><br/>Lordo: ${fmtEUR2(s.gross)} • Tax (${rateLbl(s.rate)}): ${fmtEUR2(s.tax)} • Netto: ${fmtEUR2(s.net)} (residuo: ${fmtEUR2(s.postVal)})</div>`).join('')}
+                  </div>
+                  <div style="background:#ffffff;padding:12px;border-radius:10px;border:1px solid #e2e8f0;">
+                    <div style="font-size:11px;font-weight:800;color:#065f46;text-transform:uppercase;margin-bottom:6px;">Passo 2 — Ordini di Acquisto Centro 75 / 15 / 10</div>
+                    ${buys.map((b) => `<div style="margin-bottom:6px;"><strong>Acquista ${b.units.toFixed(2)} quote di ${E.NAME[b.key]} (${b.isin})</strong><br/>Investi: ${fmtEUR2(b.eur)} (valore finale: ${fmtEUR2(b.postVal)})</div>`).join('')}
+                  </div>
+                </div>
+                <div><button id="btn-exec-rebalance" type="button" class="btn-primary-dark">Segna eseguito e aggiorna quote${isReconstruct ? ' (e ripristina le cartucce)' : ''}</button></div>`
+              : '<p class="muted" style="margin:0;">Nessuna operazione di ribilanciamento o ricostruzione cartucce richiesta in questo momento.</p>'
+          }
+        `;
+        const exBtn = document.getElementById('btn-exec-rebalance');
+        if (exBtn) {
+          exBtn.onclick = () => {
+            const rb2 = E.rebalancePlan(state, getMetrics());
+            const amount = rb2.buys.reduce((t, b) => t + b.eur, 0);
+            E.eseguiRibilanciamento(state, rb2, isReconstruct);
+            logOp(isReconstruct ? 'Reintegro (-10%/-5%)' : 'Ribilanciamento Bande', amount, rb2.totTax, isReconstruct ? 'Ripristino cartucce al centro 75/15/10' : 'Ritorno al centro 75/15/10');
+            saveState();
+            syncInputs();
+            renderAll();
+            showToast(isReconstruct ? 'Reintegro segnato: quote e PMC aggiornati, cartucce di nuovo disponibili.' : 'Ribilanciamento segnato: quote e PMC aggiornati.');
+          };
+        }
+
+        const tKey = state.taxCalc.sourceAsset || 'vall';
+        const rate = tKey === 'em35' ? 0.125 : 0.26;
+        const netReq = Math.max(0, Number(state.taxCalc.netNeeded) || 0);
+        const sPrice = Math.max(0.0001, Number(state.taxCalc.sellPrice) || 0.0001);
+        const sPmc = Math.max(0, Number(state.taxCalc.pmc) || 0);
+        const uGain = Math.max(0, sPrice - sPmc);
+        const uTax = uGain * rate;
+        const uSellManual = netReq / Math.max(0.0001, sPrice - uTax);
+        document.getElementById('tax-out-label').textContent = `Quote / Imposta (${tKey === 'em35' ? '12,5%' : '26%'})`;
+        document.getElementById('tax-out-val').textContent = `${uSellManual.toFixed(2)} q. • ${fmtEUR2(uSellManual * uTax)}`;
+
+        const tbody = document.getElementById('ops-tbody');
+        tbody.innerHTML = state.operations
+          .map(
+            (op) => `
+          <tr>
+            <td>${esc(op.date)}</td>
+            <td><strong>${esc(op.type)}</strong></td>
+            <td class="text-right">${fmtEUR2(op.vallPrice)}</td>
+            <td class="text-right" style="color:#059669;font-weight:700;">${fmtEUR(op.amount)}</td>
+            <td class="text-right" style="color:#be123c;font-weight:700;">${fmtEUR(op.taxPaid)}</td>
+            <td>${esc(op.notes)}</td>
+            <td class="text-center"><button type="button" data-del-op="${esc(op.id)}" class="btn-rose" style="padding:4px 8px;font-size:11px;">Elimina</button></td>
+          </tr>
+        `
+          )
+          .join('');
+
+        tbody.querySelectorAll('[data-del-op]').forEach((btn) => {
+          btn.onclick = () => {
+            const id = btn.getAttribute('data-del-op');
+            state.operations = state.operations.filter((x) => x.id !== id);
+            saveState();
+            renderOps();
+          };
+        });
+      }
+
+      function renderDcps() {
+        const gVal = (Number(state.dcps.growthUnits) || 0) * (Number(state.dcps.growthNav) || 0);
+        const bVal = (Number(state.dcps.bondUnits) || 0) * (Number(state.dcps.bondNav) || 0);
+        const tot = gVal + bVal;
+        const gPct = tot > 0 ? (gVal / tot) * 100 : 100;
+        const bPct = tot > 0 ? (bVal / tot) * 100 : 0;
+        const mTot = (Number(state.dcps.personalMonthly) || 0) + (Number(state.dcps.natoMonthly) || 0);
+
+        document.getElementById('out-dcps-total').textContent = fmtEUR2(tot);
+        document.getElementById('out-dcps-growth').textContent = `${fmtEUR2(gVal)} (${fmtPct(gPct)})`;
+        document.getElementById('out-dcps-bond').textContent = `${fmtEUR2(bVal)} (${fmtPct(bPct)})`;
+        document.getElementById('out-dcps-monthly').textContent = `${fmtEUR(mTot)}/mese`;
+        document.getElementById('btn-dcps-quick-add').textContent = `+ Aggiungi Contributo Mensile (${fmtEUR(mTot)})`;
+
+        const tbody = document.getElementById('dcps-log-tbody');
+        tbody.innerHTML = state.dcps.contributionsLog
+          .map(
+            (c) => `
+          <tr>
+            <td>${esc(c.date)}</td>
+            <td><strong>${esc(c.fund)}</strong></td>
+            <td class="text-right">${fmtEUR(c.personal)}</td>
+            <td class="text-right">${fmtEUR(c.nato)}</td>
+            <td class="text-right" style="color:#4338ca;font-weight:700;">${fmtEUR(c.personal + c.nato)}</td>
+            <td class="text-center"><button type="button" data-del-dcps="${esc(c.id)}" class="btn-rose" style="padding:4px 8px;font-size:11px;">Elimina</button></td>
+          </tr>
+        `
+          )
+          .join('');
+
+        tbody.querySelectorAll('[data-del-dcps]').forEach((btn) => {
+          btn.onclick = () => {
+            const id = btn.getAttribute('data-del-dcps');
+            const entry = state.dcps.contributionsLog.find((x) => x.id === id);
+            if (entry && entry.units > 0) {
+              const uk = entry.fundKey === 'bond' ? 'bondUnits' : 'growthUnits';
+              state.dcps[uk] = Math.max(0, Number((Number(state.dcps[uk]) - entry.units).toFixed(4)));
+              syncInputs();
+            }
+            state.dcps.contributionsLog = state.dcps.contributionsLog.filter((x) => x.id !== id);
+            saveState();
+            renderDcps();
+          };
+        });
+      }
+
+      function renderProjections() {
+        const m = getMetrics();
+        const dcpsTot =
+          (Number(state.dcps.growthUnits) || 0) * (Number(state.dcps.growthNav) || 0) +
+          (Number(state.dcps.bondUnits) || 0) * (Number(state.dcps.bondNav) || 0);
+        const dcpsMonthly = (Number(state.dcps.personalMonthly) || 0) + (Number(state.dcps.natoMonthly) || 0);
+
+        const nomRate = Number(state.simulator.nominalReturn) || 6.5;
+        const infRate = Number(state.simulator.inflation) || 2.2;
+        const wRate = Number(state.simulator.withdrawalRate) || 3.5;
+        const itPens = Number(state.simulator.italianPensionMonthly) || 0;
+        const yrs = Math.max(5, Number(state.simulator.horizonYears) || 29);
+
+        document.getElementById('lbl-sim-nom').textContent = fmtPct(nomRate);
+        document.getElementById('lbl-sim-inf').textContent = fmtPct(infRate);
+        document.getElementById('lbl-sim-with').textContent = fmtPct(wRate);
+        document.getElementById('lbl-sim-pens').textContent = `${fmtEUR(itPens)}/m`;
+
+        document.querySelectorAll('.horizon-btn').forEach((b) => {
+          const y = Number(b.getAttribute('data-years'));
+          b.className = y === yrs ? 'horizon-btn btn-emerald' : 'horizon-btn btn-dark';
+        });
+
+        const calcHorizon = (horizon) => {
+          let pNom = m.totalVal > 0 ? m.totalVal : state.initialCapitalTarget;
+          let dNom = dcpsTot;
+          for (let y = 0; y < horizon; y++) {
+            const eff = horizon - y <= 7 ? Math.min(nomRate, 3.8) : nomRate;
+            const rm = eff / 100 / 12;
+            for (let mo = 0; mo < 12; mo++) {
+              pNom = pNom * (1 + rm);
+              dNom = dNom * (1 + rm) + dcpsMonthly;
+            }
+          }
+          const inf = Math.pow(1 + infRate / 100, horizon);
+          const pReal = pNom / inf;
+          const dReal = dNom / inf;
+          const totReal = pReal + dReal;
+          const mCap = (totReal * (wRate / 100)) / 12;
+          return {
+            years: horizon,
+            calYear: 2026 + horizon,
+            age: 31 + horizon,
+            pReal,
+            dReal,
+            totReal,
+            mCap,
+            mTot: mCap + itPens
+          };
+        };
+
+        const rows = [calcHorizon(24), calcHorizon(29), calcHorizon(34)];
+        document.getElementById('proj-tbody').innerHTML = rows
+          .map(
+            (r) => `
+          <tr style="${r.years === yrs ? 'background:#ecfdf5;font-weight:700;' : ''}">
+            <td><strong>${r.calYear} (${r.age} anni)</strong></td>
+            <td class="text-right">${fmtEUR(r.pReal)}</td>
+            <td class="text-right">${fmtEUR(r.dReal)}</td>
+            <td class="text-right" style="color:#059669;font-weight:800;">${fmtEUR(r.totReal)}</td>
+            <td class="text-right">${fmtEUR(r.mCap)}/mese</td>
+            <td class="text-right" style="color:#4338ca;font-weight:800;">${fmtEUR(r.mTot)}/mese</td>
+          </tr>
+        `
+          )
+          .join('');
+
+        const privNow = m.totalVal > 0 ? m.totalVal : state.initialCapitalTarget;
+        const futPts = [];
+        let pNom = privNow;
+        let dNom = dcpsTot;
+        let spNom = state.initialCapitalTarget;
+        let sdNom = dcpsTot;
+        for (let y = 0; y <= yrs; y++) {
+          const inf = Math.pow(1 + infRate / 100, y);
+          const sInf = Math.pow(1 + 2.2 / 100, y);
+          futPts.push({
+            year: 2026 + y,
+            age: 31 + y,
+            pReal: pNom / inf,
+            dReal: dNom / inf,
+            totReal: (pNom + dNom) / inf,
+            stdTotReal: (spNom + sdNom) / sInf
+          });
+          const eff = yrs - y <= 7 ? Math.min(nomRate, 3.8) : nomRate;
+          const sEff = yrs - y <= 7 ? 3.8 : 6.5;
+          for (let mo = 0; mo < 12; mo++) {
+            pNom = pNom * (1 + eff / 100 / 12);
+            dNom = dNom * (1 + eff / 100 / 12) + dcpsMonthly;
+            spNom = spNom * (1 + sEff / 100 / 12);
+            sdNom = sdNom * (1 + sEff / 100 / 12) + 1050;
+          }
+        }
+        const allPts = futPts;
+        const maxV = Math.max(1, ...allPts.map((pt) => Math.max(pt.totReal, pt.stdTotReal)));
+        const idx = selectedProjIdx !== null && selectedProjIdx < allPts.length ? selectedProjIdx : allPts.length - 1;
+        const act = allPts[idx];
+
+        const w = 780;
+        const h = 230;
+        const padX = 52;
+        const padY = 20;
+        const pW = w - padX * 2;
+        const pH = h - padY * 2;
+        const gx = (i) => padX + (i / Math.max(1, allPts.length - 1)) * pW;
+        const gy = (v) => padY + (1 - v / maxV) * pH;
+        const futPoly = (fn) => allPts.map((pt, i) => `${gx(i).toFixed(1)},${gy(fn(pt)).toFixed(1)}`).join(' ');
+
+        const cBox = document.getElementById('combined-chart-box');
+        cBox.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:11px;">
+            <div>
+              <strong style="color:#059669;">┅ Prospettiva Totale</strong> •
+              <strong style="color:#d97706;">┅ Privato</strong> •
+              <strong style="color:#4f46e5;">┅ DCPS</strong> •
+              <span style="color:#64748b;">━ Piano Standard</span>
+            </div>
+            <span class="muted">Tocca o clicca sul grafico per ispezionare l'anno</span>
+          </div>
+          <div class="grid-5" style="background:#ffffff;padding:10px;border-radius:10px;border:1px solid #e2e8f0;font-size:12px;">
+            <div><span class="muted" style="font-size:10px;display:block;">ANNO / ETÀ</span><strong>${act.year} (${act.age}a)</strong></div>
+            <div><span class="muted" style="font-size:10px;display:block;">TOTALE REALE</span><strong style="color:#059669;">${fmtEUR(act.totReal)}</strong></div>
+            <div><span class="muted" style="font-size:10px;display:block;">PRIVATO REALE</span><strong style="color:#d97706;">${fmtEUR(act.pReal)}</strong></div>
+            <div><span class="muted" style="font-size:10px;display:block;">NATO DCPS</span><strong style="color:#4f46e5;">${fmtEUR(act.dReal)}</strong></div>
+            <div><span class="muted" style="font-size:10px;display:block;">VS. STANDARD</span><strong style="color:${act.totReal >= act.stdTotReal ? '#059669' : '#be123c'};">${act.totReal >= act.stdTotReal ? '+' : ''}${fmtEUR(act.totReal - act.stdTotReal)}</strong></div>
+          </div>
+          <div style="overflow-x:auto;">
+            <svg id="proj-svg" viewBox="0 0 ${w} ${h}" style="width:100%;min-width:440px;height:auto;cursor:crosshair;display:block;">
+              <line x1="${padX}" y1="${padY}" x2="${padX}" y2="${h - padY}" stroke="#cbd5e1" />
+              <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="#cbd5e1" />
+              ${[0, 0.25, 0.5, 0.75, 1]
+                .map((r) => {
+                  const yp = padY + (1 - r) * pH;
+                  return `${r > 0 ? `<line x1="${padX}" y1="${yp}" x2="${w - padX}" y2="${yp}" stroke="#e2e8f0" stroke-dasharray="3 3"/>` : ''}<text x="4" y="${yp + 3}" font-size="9.5" fill="#64748b">${r === 0 ? '0 €' : `${Math.round((maxV * r) / 1000)}k €`}</text>`;
+                })
+                .join('')}
+              ${allPts
+                .map((pt, i) => {
+                  const show = i === 0 || i === allPts.length - 1 || (i > 0 && i < allPts.length - 2 && (pt.year - 2026) % 5 === 0);
+                  if (!show) return '';
+                  return `<text x="${gx(i)}" y="${h - 4}" text-anchor="middle" font-size="9.5" fill="#64748b">${i === 0 ? 'Oggi' : pt.year}</text>`;
+                })
+                .join('')}
+              <polyline fill="none" stroke="#94a3b8" stroke-width="1.4" points="${allPts.map((pt, i) => `${gx(i).toFixed(1)},${gy(pt.stdTotReal).toFixed(1)}`).join(' ')}" />
+              <polyline fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4" points="${futPoly((p) => p.pReal)}" />
+              <polyline fill="none" stroke="#4f46e5" stroke-width="2" stroke-dasharray="5 4" points="${futPoly((p) => p.dReal)}" />
+              <polyline fill="none" stroke="#059669" stroke-width="2.8" stroke-dasharray="6 4" points="${futPoly((p) => p.totReal)}" />
+              <line x1="${gx(idx)}" y1="${padY}" x2="${gx(idx)}" y2="${h - padY}" stroke="#0f172a" stroke-dasharray="2 2" />
+              <circle cx="${gx(idx)}" cy="${gy(act.totReal)}" r="5" fill="#059669" stroke="#ffffff" stroke-width="1.5" />
+            </svg>
+          </div>
+        `;
+
+        const svgEl = document.getElementById('proj-svg');
+        const handleSvgTouch = (e) => {
+          const rect = svgEl.getBoundingClientRect();
+          const cx = e.touches ? e.touches[0].clientX : e.clientX;
+          const relX = ((cx - rect.left) / Math.max(1, rect.width)) * w;
+          const norm = Math.min(1, Math.max(0, (relX - padX) / pW));
+          selectedProjIdx = Math.round(norm * (allPts.length - 1));
+          renderProjections();
+        };
+        svgEl.onclick = handleSvgTouch;
+        svgEl.ontouchstart = handleSvgTouch;
+      }
+
+      const TF_MONTHS = { '1M': 1, '3M': 3, '6M': 6, '1A': 12, MAX: null };
+
+      function mergeHistory(key, d, v) {
+        const arr = (state.marketHistory[key] || []).filter((p) => p.d !== d);
+        arr.push({ d, v: Number(Number(v).toFixed(4)) });
+        arr.sort((a, b) => a.d.localeCompare(b.d));
+        state.marketHistory[key] = arr.slice(-1500);
+      }
+
+      function addHistoryPoint(key, value) {
+        mergeHistory(key, new Date().toISOString().slice(0, 10), value);
+      }
+
+      const fmtDay = (ms) => {
+        const d = new Date(ms);
+        return `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}/${String(d.getUTCFullYear()).slice(2)}`;
+      };
+
+      function renderCharts() {
+        const tfRow = document.getElementById('tf-btn-row');
+        tfRow.innerHTML = Object.keys(TF_MONTHS)
+          .map((tf) => `<button type="button" data-tf="${tf}" class="${chartTimeframe === tf ? 'btn-primary-dark' : 'btn-dark'}">${tf}</button>`)
+          .join('');
+        tfRow.querySelectorAll('[data-tf]').forEach((b) => {
+          b.onclick = () => {
+            chartTimeframe = b.getAttribute('data-tf');
+            renderCharts();
+          };
+        });
+
+        const cards = [
+          { key: 'vall', tag: 'Privato • Azionario', title: 'VALL — FTSE Global All-Cap', isin: 'IE000VAHT5T0', cur: fmtEUR2(state.assets.vall.price), stroke: '#0f172a' },
+          { key: 'em35', tag: 'Privato • Bond 3–5Y (12,5%)', title: 'EM35 — Euro Gov. Bond', isin: 'LU1650488494', cur: fmtEUR2(state.assets.em35.price), stroke: '#4f46e5' },
+          { key: 'sgld', tag: 'Privato • Oro Fisico (26%)', title: 'SGLN — Physical Gold ETC', isin: 'IE00B4ND3602', cur: fmtEUR2(state.assets.sgld.price), stroke: '#d97706' },
+          { key: 'dcpsGrowth', tag: 'NATO DCPS • Crescita', title: 'DCPS Comparto Crescita', isin: 'IE00BFPM9N11', cur: fmtEUR2(state.dcps.growthNav), stroke: '#059669' },
+          { key: 'dcpsBond', tag: 'NATO DCPS • Obbligazionario', title: 'DCPS Comparto Obbligazionario', isin: 'IE00BFPM9W02', cur: fmtEUR2(state.dcps.bondNav), stroke: '#0284c7' }
+        ];
+
+        const months = TF_MONTHS[chartTimeframe];
+        let cutoff = '';
+        if (months) {
+          const d = new Date();
+          d.setMonth(d.getMonth() - months);
+          cutoff = d.toISOString().slice(0, 10);
+        }
+
+        document.getElementById('five-charts-grid').innerHTML = cards
+          .map((c) => {
+            const all = state.marketHistory[c.key] || [];
+            const data = months ? all.filter((p) => p.d >= cutoff) : all;
+            const head = `
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="pill" style="background:#ffffff;border:1px solid #cbd5e1;">${esc(c.tag)}</span>
+                <strong class="tabular" style="font-size:14px;">${c.cur}</strong>
+              </div>
+              <div><div style="font-size:13px;font-weight:800;">${esc(c.title)}</div><div class="mono muted" style="font-size:10px;">${esc(c.isin)}</div></div>`;
+            if (data.length < 2) {
+              return `<div class="subcard section-stack" style="gap:8px;">${head}
+                <div class="muted" style="padding:18px 8px;background:#ffffff;border-radius:8px;border:1px dashed #cbd5e1;text-align:center;">
+                  Servono almeno 2 punti nel periodo ${chartTimeframe} (ora ${data.length}). Aggiungi un punto quando aggiorni i prezzi o importa lo storico del notificatore.
+                </div></div>`;
+            }
+            const vals = data.map((p) => p.v);
+            const minV = Math.min(...vals);
+            const maxV = Math.max(...vals);
+            const midV = (minV + maxV) / 2;
+            const span = Math.max(0.0001, maxV - minV);
+            const pctVar = ((vals[vals.length - 1] - vals[0]) / Math.max(0.0001, vals[0])) * 100;
+            const t0 = Date.parse(data[0].d);
+            const t1 = Date.parse(data[data.length - 1].d);
+            const svgW = 300;
+            const svgH = 112;
+            const lPad = 42;
+            const rPad = 10;
+            const tPad = 12;
+            const bPad = 22;
+            const iW = svgW - lPad - rPad;
+            const iH = svgH - tPad - bPad;
+            const pts = data.map((p) => ({
+              x: lPad + ((Date.parse(p.d) - t0) / Math.max(1, t1 - t0)) * iW,
+              y: tPad + (1 - (p.v - minV) / span) * iH
+            }));
+            const poly = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+            const xl = [0, 0.5, 1].map((f) => ({ f, t: fmtDay(t0 + f * (t1 - t0)) }));
+            return `
+              <div class="subcard section-stack" style="gap:8px;">
+                ${head}
+                <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                  <strong style="font-size:11px;color:${pctVar >= 0 ? '#059669' : '#be123c'};">${chartTimeframe}: ${pctVar >= 0 ? '+' : ''}${pctVar.toFixed(2).replace('.', ',')}%</strong>
+                  <span class="muted" style="font-size:10px;">${data.length} punti</span>
+                </div>
+                <svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%;height:112px;background:#ffffff;border-radius:8px;border:1px solid #e2e8f0;">
+                  ${[{ v: maxV, y: tPad }, { v: midV, y: tPad + iH / 2 }, { v: minV, y: tPad + iH }]
+                    .map(
+                      (tk, i) => `
+                    <line x1="${lPad}" y1="${tk.y}" x2="${lPad + iW}" y2="${tk.y}" stroke="#e2e8f0" ${i === 1 ? 'stroke-dasharray="2 2"' : ''} />
+                    <text x="${lPad - 4}" y="${tk.y + 3}" text-anchor="end" font-size="8.5" fill="#64748b">${tk.v >= 100 ? tk.v.toFixed(1) : tk.v.toFixed(2)}</text>`
+                    )
+                    .join('')}
+                  ${xl.map((l) => `<text x="${lPad + l.f * iW}" y="${svgH - 6}" text-anchor="${l.f === 0 ? 'start' : l.f === 1 ? 'end' : 'middle'}" font-size="8.5" fill="#64748b">${l.t}</text>`).join('')}
+                  <polyline fill="none" stroke="${c.stroke}" stroke-width="2.2" points="${poly}" />
+                  ${pts.length <= 40 ? pts.map((p, i) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${i === pts.length - 1 ? 3.2 : 2}" fill="${c.stroke}" />`).join('') : `<circle cx="${pts[pts.length - 1].x.toFixed(1)}" cy="${pts[pts.length - 1].y.toFixed(1)}" r="3.2" fill="${c.stroke}" />`}
+                </svg>
+                <div style="display:flex;justify-content:space-between;font-size:10px;color:#64748b;">
+                  <span>Min (${chartTimeframe}): ${fmtEUR2(minV)}</span>
+                  <span>Max (${chartTimeframe}): ${fmtEUR2(maxV)}</span>
+                </div>
+              </div>`;
+          })
+          .join('');
+      }
+
+      function switchTab(id) {
+        activeTab = id;
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-tab') === id);
+        });
+        ['home', 'ops', 'dcps', 'projections', 'combined'].forEach((t) => {
+          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== id);
+        });
+        renderAll();
+      }
+
+      function syncInputs() {
+        document.getElementById('in-vall-price').value = state.assets.vall.price;
+        document.getElementById('in-vall-peak').value = state.assets.vall.peakPrice;
+        document.getElementById('in-vall-units').value = state.assets.vall.units;
+        document.getElementById('in-vall-pmc').value = state.assets.vall.pmc;
+        document.getElementById('in-em35-price').value = state.assets.em35.price;
+        document.getElementById('in-em35-units').value = state.assets.em35.units;
+        document.getElementById('in-em35-pmc').value = state.assets.em35.pmc;
+        document.getElementById('in-sgld-price').value = state.assets.sgld.price;
+        document.getElementById('in-sgld-units').value = state.assets.sgld.units;
+        document.getElementById('in-sgld-pmc').value = state.assets.sgld.pmc;
+
+        document.getElementById('in-init-cap').value = state.initialCapitalTarget;
+        document.getElementById('tax-sel-asset').value = state.taxCalc.sourceAsset;
+        document.getElementById('tax-in-net').value = state.taxCalc.netNeeded;
+        document.getElementById('tax-in-price').value = state.taxCalc.sellPrice;
+        document.getElementById('tax-in-pmc').value = state.taxCalc.pmc;
+
+        document.getElementById('in-dcps-g-units').value = state.dcps.growthUnits;
+        document.getElementById('in-dcps-g-nav').value = state.dcps.growthNav;
+        document.getElementById('in-dcps-b-units').value = state.dcps.bondUnits;
+        document.getElementById('in-dcps-b-nav').value = state.dcps.bondNav;
+        document.getElementById('in-dcps-pers').value = state.dcps.personalMonthly;
+        document.getElementById('in-dcps-nato').value = state.dcps.natoMonthly;
+
+        document.getElementById('sl-sim-nom').value = state.simulator.nominalReturn;
+        document.getElementById('sl-sim-inf').value = state.simulator.inflation;
+        document.getElementById('sl-sim-with').value = state.simulator.withdrawalRate;
+        document.getElementById('sl-sim-pens').value = state.simulator.italianPensionMonthly;
+        document.getElementById('sl-regime').checked = state.regime === 'stagflation';
+      }
+
+      function renderAll() {
+        renderHome();
+        if (activeTab === 'ops') renderOps();
+        if (activeTab === 'dcps') renderDcps();
+        if (activeTab === 'projections') renderProjections();
+        if (activeTab === 'combined') renderCharts();
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.onclick = () => switchTab(b.getAttribute('data-tab'));
+      });
+
+      const bindNum = (id, fn) => {
+        document.getElementById(id).oninput = (e) => {
+          fn(Math.max(0, Number(e.target.value) || 0));
+          saveState();
+          renderAll();
+        };
+      };
+
+      bindNum('in-vall-price', (v) => { state.assets.vall.price = v; });
+      bindNum('in-vall-peak', (v) => { state.assets.vall.peakPrice = v; });
+      bindNum('in-vall-units', (v) => { state.assets.vall.units = v; });
+      bindNum('in-vall-pmc', (v) => { state.assets.vall.pmc = v; });
+      bindNum('in-em35-price', (v) => { state.assets.em35.price = v; });
+      bindNum('in-em35-units', (v) => { state.assets.em35.units = v; });
+      bindNum('in-em35-pmc', (v) => { state.assets.em35.pmc = v; });
+      bindNum('in-sgld-price', (v) => { state.assets.sgld.price = v; });
+      bindNum('in-sgld-units', (v) => { state.assets.sgld.units = v; });
+      bindNum('in-sgld-pmc', (v) => { state.assets.sgld.pmc = v; });
+      bindNum('in-init-cap', (v) => { state.initialCapitalTarget = Math.max(1000, v); });
+
+      const setRegimeMode = (stag) => {
+        state.regime = stag ? 'stagflation' : 'normal';
+        saveState();
+        renderAll();
+        showToast(
+          stag
+            ? 'Comparto primario impostato su Oro SGLN (Stagflazione) • Secondario: EM35.'
+            : 'Comparto primario impostato su EM35 (Crisi Classica) • Secondario: Oro SGLN.'
+        );
+      };
+      document.getElementById('sl-regime').onchange = (e) => setRegimeMode(e.target.checked);
+      document.getElementById('lbl-regime-normal').onclick = () => setRegimeMode(false);
+      document.getElementById('lbl-regime-stag').onclick = () => setRegimeMode(true);
+      document.getElementById('btn-c1').onclick = () => { state.cartridges.c1Used = !state.cartridges.c1Used; saveState(); renderAll(); };
+      document.getElementById('btn-c2').onclick = () => { state.cartridges.c2Used = !state.cartridges.c2Used; saveState(); renderAll(); };
+      document.getElementById('btn-c3').onclick = () => { state.cartridges.c3Used = !state.cartridges.c3Used; saveState(); renderAll(); };
+
+      document.getElementById('tax-sel-asset').onchange = (e) => {
+        const k = e.target.value;
+        state.taxCalc.sourceAsset = k;
+        state.taxCalc.sellPrice = state.assets[k].price;
+        state.taxCalc.pmc = state.assets[k].pmc;
+        syncInputs();
+        saveState();
+        renderOps();
+      };
+      bindNum('tax-in-net', (v) => { state.taxCalc.netNeeded = v; });
+      bindNum('tax-in-price', (v) => { state.taxCalc.sellPrice = v; });
+      bindNum('tax-in-pmc', (v) => { state.taxCalc.pmc = v; });
+
+      document.getElementById('op-date').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('op-price').value = state.assets.vall.price;
+      document.getElementById('op-form').onsubmit = (e) => {
+        e.preventDefault();
+        state.operations.unshift({
+          id: 'op-' + Date.now(),
+          date: document.getElementById('op-date').value || new Date().toISOString().slice(0, 10),
+          type: document.getElementById('op-type').value,
+          vallPrice: Math.max(0, Number(document.getElementById('op-price').value) || 0),
+          amount: Math.max(0, Number(document.getElementById('op-amount').value) || 0),
+          taxPaid: Math.max(0, Number(document.getElementById('op-tax').value) || 0),
+          notes: document.getElementById('op-notes').value.trim() || '—'
+        });
+        document.getElementById('op-amount').value = '';
+        document.getElementById('op-notes').value = '';
+        saveState();
+        renderOps();
+        showToast('Operazione salvata nel registro storico.');
+      };
+
+      bindNum('in-dcps-g-units', (v) => { state.dcps.growthUnits = v; });
+      bindNum('in-dcps-g-nav', (v) => { state.dcps.growthNav = v; });
+      bindNum('in-dcps-b-units', (v) => { state.dcps.bondUnits = v; });
+      bindNum('in-dcps-b-nav', (v) => { state.dcps.bondNav = v; });
+      bindNum('in-dcps-pers', (v) => { state.dcps.personalMonthly = v; });
+      bindNum('in-dcps-nato', (v) => { state.dcps.natoMonthly = v; });
+
+      document.getElementById('btn-dcps-quick-add').onclick = () => {
+        const p = Number(state.dcps.personalMonthly) || 0;
+        const n = Number(state.dcps.natoMonthly) || 0;
+        const tot = p + n;
+        if (tot <= 0) return;
+        const gVal = (Number(state.dcps.growthUnits) || 0) * (Number(state.dcps.growthNav) || 0);
+        const bVal = (Number(state.dcps.bondUnits) || 0) * (Number(state.dcps.bondNav) || 0);
+        const isBond = bVal > gVal;
+        const nav = isBond ? Math.max(0.01, Number(state.dcps.bondNav)) : Math.max(0.01, Number(state.dcps.growthNav));
+        const added = tot / nav;
+        if (isBond) state.dcps.bondUnits = Number((Number(state.dcps.bondUnits) + added).toFixed(4));
+        else state.dcps.growthUnits = Number((Number(state.dcps.growthUnits) + added).toFixed(4));
+        state.dcps.contributionsLog.unshift({
+          id: 'dcps-' + Date.now(),
+          date: new Date().toISOString().slice(0, 10),
+          personal: p,
+          nato: n,
+          units: Number(added.toFixed(4)),
+          fundKey: isBond ? 'bond' : 'growth',
+          fund: isBond ? `Obbligazionario (${state.dcps.bondIsin})` : `Crescita (${state.dcps.growthIsin})`
+        });
+        syncInputs();
+        saveState();
+        renderDcps();
+        showToast(`Contributo mensile di ${fmtEUR(tot)} aggiunto (+${added.toFixed(3)} quote).`);
+      };
+
+      document.querySelectorAll('.horizon-btn').forEach((b) => {
+        b.onclick = () => {
+          selectedProjIdx = null;
+          state.simulator.horizonYears = Number(b.getAttribute('data-years'));
+          saveState();
+          renderProjections();
+        };
+      });
+
+      bindNum('sl-sim-nom', (v) => { state.simulator.nominalReturn = v; });
+      bindNum('sl-sim-inf', (v) => { state.simulator.inflation = v; });
+      bindNum('sl-sim-with', (v) => { state.simulator.withdrawalRate = v; });
+      bindNum('sl-sim-pens', (v) => { state.simulator.italianPensionMonthly = v; });
+
+      document.getElementById('btn-add-series-pt').onclick = () => {
+        const sel = document.getElementById('series-select').value;
+        const num = Number(document.getElementById('series-new-val').value);
+        if (!(num > 0)) {
+          showToast('Inserisci un valore positivo.');
+          return;
+        }
+        addHistoryPoint(sel, num);
+        if (sel === 'vall') state.assets.vall.price = num;
+        if (sel === 'em35') state.assets.em35.price = num;
+        if (sel === 'sgld') state.assets.sgld.price = num;
+        if (sel === 'dcpsGrowth') state.dcps.growthNav = num;
+        if (sel === 'dcpsBond') state.dcps.bondNav = num;
+        document.getElementById('series-new-val').value = '';
+        syncInputs();
+        saveState();
+        renderAll();
+        showToast('Serie e prezzo/NAV aggiornati.');
+      };
+
+      document.getElementById('btn-export-json').onclick = () => {
+        const text = JSON.stringify(state, null, 2);
+        const done = () => showToast('JSON copiato: incollalo in portfolio.json del notificatore.');
+        const fail = () => showToast('Copia non riuscita dal browser: riprova o importa/esporta da un altro browser.');
+        try {
+          navigator.clipboard.writeText(text).then(done, fail);
+        } catch (_) {
+          fail();
+        }
+      };
+
+      document.getElementById('input-import-hist').onchange = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(String(ev.target?.result || '{}'));
+            let count = 0;
+            Object.keys(parsed).forEach((d) => {
+              if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || typeof parsed[d] !== 'object' || parsed[d] === null) return;
+              ['vall', 'em35', 'sgld'].forEach((k) => {
+                const v = Number(parsed[d][k]);
+                if (v > 0) {
+                  mergeHistory(k, d, v);
+                  count++;
+                }
+              });
+            });
+            saveState();
+            renderAll();
+            showToast(`Storico importato: ${count} prezzi.`);
+          } catch (_) {
+            showToast('File storico non valido.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      };
+
+      document.getElementById('input-import-json').onchange = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(String(ev.target?.result || '{}'));
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+            state = loadState();
+            syncInputs();
+            renderAll();
+            showToast('Backup JSON importato.');
+          } catch (_) {
+            showToast('File JSON non valido.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      };
+
+      document.getElementById('btn-reset').onclick = () => {
+        state = clone(INITIAL_STATE);
+        saveState();
+        syncInputs();
+        renderAll();
+        showToast('Ripristinata versione base Fire Control Room V1.');
+      };
+
+      syncInputs();
+      renderAll();
+      initCloudSync();
+    })();
+  </script>
+</body>
+</html>

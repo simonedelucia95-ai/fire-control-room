@@ -1,0 +1,11 @@
+{
+  "name": "fire-control-room-bot",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node updater.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}
