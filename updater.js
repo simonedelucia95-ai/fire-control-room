@@ -18,9 +18,9 @@ const docRef = db.collection('fire_control_room').doc('main_portfolio');
 
 // Simboli Yahoo Finance (modifica se usi quotazioni diverse, es. .MI o .DE)
 const SYMBOLS = {
-  vall: process.env.SYM_VALL || 'VALL.DE',
+  vall: process.env.SYM_VALL || 'VALL.MI',
   em35: process.env.SYM_EM35 || 'EM35.MI',
-  sgld: process.env.SYM_SGLD || 'SGLN.L'
+  sgld: process.env.SYM_SGLD || 'SGLN.MI'
 };
 
 async function fetchYahooPrice(symbol) {
