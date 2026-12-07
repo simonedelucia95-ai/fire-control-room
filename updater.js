@@ -1,5 +1,6 @@
 'use strict';
 const admin = require('firebase-admin');
+const nodemailer = require('nodemailer');
 const FireEngine = require('./fire-engine');
 
 // 1. Inizializza Firebase Admin dal secret FIREBASE_SERVICE_ACCOUNT
@@ -49,7 +50,7 @@ async function sendTelegramMessage(text) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) {
-    console.warn('TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID mancanti: notifica saltata.');
+    console.warn('TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID mancanti: notifica Telegram saltata.');
     return false;
   }
   const url = `https://api.telegram.org/bot${token}/sendMessage`;
@@ -66,6 +67,28 @@ async function sendTelegramMessage(text) {
     const errBody = await res.text();
     throw new Error(`Telegram HTTP ${res.status}: ${errBody}`);
   }
+  return true;
+}
+
+async function sendEmailAlert(subject, plainText, htmlBody) {
+  const user = process.env.EMAIL_USER;
+  const pass = process.env.EMAIL_PASS;
+  const to = process.env.EMAIL_TO;
+  if (!user || !pass || !to) {
+    console.warn('Variabili EMAIL_USER, EMAIL_PASS o EMAIL_TO mancanti: email saltata.');
+    return false;
+  }
+  const transporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: { user, pass }
+  });
+  await transporter.sendMail({
+    from: `"Fire Control Room" <${user}>`,
+    to,
+    subject,
+    text: plainText,
+    html: htmlBody
+  });
   return true;
 }
 
@@ -105,9 +128,26 @@ async function run() {
 
   if (newAlerts.length > 0) {
     for (const al of newAlerts) {
-      const text = `🚨 <b>Fire Control Room: ${al.title}</b>\n\n${al.lines.join('\n')}`;
-      await sendTelegramMessage(text);
+      // 1. Invio Telegram
+      const tgText = `🚨 <b>Fire Control Room: ${al.title}</b>\n\n${al.lines.join('\n')}`;
+      await sendTelegramMessage(tgText);
       console.log(`Notifica Telegram inviata (${al.id})`);
+
+      // 2. Invio Email a entrambi gli indirizzi
+      const subject = `🚨 Fire Control Room: ${al.title}`;
+      const plainText = `${al.title}\n\n${al.lines.join('\n')}\n\nDashboard: https://simonedelucia95-ai.github.io/fire-control-room/`;
+      const htmlBody = `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; padding: 16px; border: 1px solid #e0e0e0; border-radius: 8px;">
+          <h2 style="color: #c62828; margin-top: 0;">🚨 ${al.title}</h2>
+          <p style="font-size: 15px; line-height: 1.5; color: #222;">${al.lines.join('<br>')}</p>
+          <hr style="border: none; border-top: 1px solid #eee; margin: 16px 0;">
+          <p style="font-size: 13px; color: #666;">
+            Apri la dashboard: <a href="https://simonedelucia95-ai.github.io/fire-control-room/">Fire Control Room</a>
+          </p>
+        </div>
+      `;
+      await sendEmailAlert(subject, plainText, htmlBody);
+      console.log(`Notifica Email inviata (${al.id})`);
     }
   } else {
     console.log(`Alert attivi: ${alerts.length} (nuovi da notificare: 0)`);
