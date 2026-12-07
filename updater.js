@@ -16,11 +16,11 @@ admin.initializeApp({
 const db = admin.firestore();
 const docRef = db.collection('fire_control_room').doc('main_portfolio');
 
-// Simboli Yahoo Finance (modifica se usi quotazioni diverse, es. .MI o .DE)
+// Simboli Yahoo Finance in EUR
 const SYMBOLS = {
   vall: process.env.SYM_VALL || 'VGLA.DE',
   em35: process.env.SYM_EM35 || 'EM35.MI',
-  sgld: process.env.SYM_SGLD || 'SGLN.MI'
+  sgld: process.env.SYM_SGLD || 'SGLD.MI'
 };
 
 async function fetchYahooPrice(symbol) {
@@ -43,6 +43,30 @@ function appendHistory(state, key, price) {
   arr.push({ d: today, v: price });
   arr.sort((a, b) => a.d.localeCompare(b.d));
   state.marketHistory[key] = arr.slice(-1500);
+}
+
+async function sendTelegramMessage(text) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId) {
+    console.warn('TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID mancanti: notifica saltata.');
+    return false;
+  }
+  const url = `https://api.telegram.org/bot${token}/sendMessage`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      chat_id: chatId,
+      text,
+      parse_mode: 'HTML'
+    })
+  });
+  if (!res.ok) {
+    const errBody = await res.text();
+    throw new Error(`Telegram HTTP ${res.status}: ${errBody}`);
+  }
+  return true;
 }
 
 async function run() {
@@ -79,25 +103,14 @@ async function run() {
   const currentIds = alerts.map((a) => a.id);
   const newAlerts = alerts.filter((a) => !prevIds.includes(a.id));
 
-  const tokens = Array.isArray(state.fcmTokens) ? state.fcmTokens.filter(Boolean) : [];
-  if (newAlerts.length > 0 && tokens.length > 0) {
+  if (newAlerts.length > 0) {
     for (const al of newAlerts) {
-      const msg = {
-        notification: {
-          title: `Fire Control Room: ${al.title}`,
-          body: al.lines.join(' ')
-        },
-        data: {
-          alertId: al.id,
-          level: al.level
-        },
-        tokens
-      };
-      const resp = await admin.messaging().sendEachForMulticast(msg);
-      console.log(`Notifica inviata (${al.id}): ok=${resp.successCount}, fail=${resp.failureCount}`);
+      const text = `🚨 <b>Fire Control Room: ${al.title}</b>\n\n${al.lines.join('\n')}`;
+      await sendTelegramMessage(text);
+      console.log(`Notifica Telegram inviata (${al.id})`);
     }
   } else {
-    console.log(`Alert attivi: ${alerts.length} (nuovi da notificare: ${newAlerts.length}, device registrati: ${tokens.length})`);
+    console.log(`Alert attivi: ${alerts.length} (nuovi da notificare: 0)`);
   }
 
   state.notifiedAlertIds = currentIds;
